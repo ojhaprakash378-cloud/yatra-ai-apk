@@ -32,7 +32,7 @@
     --text-muted: #5F635E;
     --text-dim: #8A8D87;
     --emerald: #137A56;
-    --emerald-soft: rgba(19, 122, 86, 0.11);
+    --emerald-soft: rgba(19, 122, 86, 0.12);
     --ruby: #B83232;
     --ruby-soft: rgba(184, 50, 50, 0.10);
     --shadow-sm: 0 2px 8px rgba(13, 59, 50, 0.06);
@@ -340,6 +340,24 @@
     padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
     border: 1px solid rgba(197, 155, 39, 0.3);
   }
+  .joined-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px;
+    background: var(--emerald-soft); color: var(--emerald);
+    border: 1px solid rgba(19, 122, 86, 0.32);
+  }
+  .joined-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--emerald);
+    display: inline-block;
+  }
+  .manual-badge {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px;
+    background: var(--surface); color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+  }
+
   .act-card {
     background: var(--surface-soft); border: 1px solid var(--border);
     border-radius: 14px; padding: 11px 12px; margin-bottom: 9px;
@@ -387,7 +405,7 @@
   .kpi-lbl { font-size: 9.5px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
 
   /* =====================================================================
-     ACCESS TAB — GROUP LOCK & CO-EDITOR DELEGATION
+     ACCESS TAB — LIVE JOINED MEMBERS & CO-EDITOR DELEGATION
   ===================================================================== */
   .share-code-box {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -468,8 +486,8 @@
     border-radius: 12px; margin-bottom: 7px;
   }
   .bal-row:last-child { margin-bottom: 0; }
-  .bal-left { display: flex; align-items: center; gap: 9px; }
-  .bal-name { font-size: 13px; font-weight: 700; }
+  .bal-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .bal-name { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .bal-sub { font-size: 10.5px; color: var(--text-muted); }
   .bal-pill { font-family: var(--serif); font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
   .bal-pos { background: var(--emerald-soft); color: var(--emerald); }
@@ -903,7 +921,7 @@
     </section>
 
     <!-- ============================================================
-         TAB 4: ACCESS (GROUP LOCK & SINGLE CO-EDITOR DELEGATION)
+         TAB 4: ACCESS (LIVE JOINED MEMBERS & CO-EDITOR DELEGATION)
     ============================================================ -->
     <section id="view-access" class="tab-view">
 
@@ -912,7 +930,7 @@
         <div class="lock-icon-circle" id="lockIconCircle">🔒</div>
         <div>
           <div id="lockBannerTitle" style="font-family:var(--serif); font-size:15px; font-weight:700; color:var(--text);">ALL GROUP MEMBERS LOCKED (VIEW-ONLY)</div>
-          <div id="lockBannerSub" class="muted">Only Owner Prakash can edit. Group members can view the live plan.</div>
+          <div id="lockBannerSub" class="muted">Only Owner Prakash can edit. Friends auto-appear below when they join.</div>
         </div>
       </div>
 
@@ -920,11 +938,11 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
           <div class="sec-title" style="font-size:15px;">Trip Share Code</div>
-          <span id="cloudSyncBadge" class="day-pill">Local Ready</span>
+          <span id="cloudSyncBadge" class="day-pill">Connecting...</span>
         </div>
         <div class="share-code-box">
           <div>
-            <div class="muted" style="font-size:10px; text-transform:uppercase; font-weight:700;">Share with Group Viewer App</div>
+            <div class="muted" style="font-size:10px; text-transform:uppercase; font-weight:700;">Share with Group App</div>
             <div id="shareCodeDisplay" class="share-code-val">YATRA-PURI-27</div>
           </div>
           <button class="btn btn-gold btn-sm" onclick="copyShareCode()">Copy Code</button>
@@ -933,16 +951,25 @@
           <button class="btn btn-emerald" onclick="shareWhatsAppInvite()">WhatsApp Invite</button>
           <button class="btn btn-primary" onclick="syncToCloud(true)">Sync Now</button>
         </div>
-        <button class="btn btn-ghost btn-block btn-sm" onclick="copyOfflineSyncCode()">Copy Offline Sync Code (Backup for Group App)</button>
+        <button class="btn btn-ghost btn-block btn-sm" onclick="copyOfflineSyncCode()">Copy Offline Sync Code (YATRA1:... Backup)</button>
       </div>
 
-      <!-- Select ONE Co-Editor -->
+      <!-- LIVE Joined Members + Select ONE Co-Editor -->
       <div class="sec-head">
-        <h2 class="sec-title">Select ONE Co-Editor</h2>
-        <span class="sec-meta">Max 1 Delegated</span>
+        <h2 class="sec-title">Joined Members & Co-Editor</h2>
+        <span id="joinedCountBadge" class="sec-meta">Live Auto-Register</span>
       </div>
       <div class="card">
-        <p class="muted" style="margin-bottom:10px;">Grant temporary edit access to <strong>at most one</strong> group member. Revoke or switch anytime.</p>
+        <p class="muted" style="margin-bottom:10px;">
+          Friends who open <strong>YatraAI Group</strong> and enter their name auto-appear here with a <span class="joined-badge"><span class="joined-dot"></span>Joined</span> badge. Tap any <strong>ONE</strong> member to grant Co-Editor access.
+        </p>
+
+        <!-- Manual Add Member inside Access Tab -->
+        <div class="add-row" style="margin-bottom:12px;">
+          <input id="inpAccessMember" class="input" placeholder="Manual Add Member (e.g. Vikram)..." onkeydown="if(event.key==='Enter') addManualAccessMember()"/>
+          <button class="btn btn-gold btn-sm" onclick="addManualAccessMember()">+ Add</button>
+        </div>
+
         <div id="coEditorList"></div>
       </div>
 
@@ -1066,11 +1093,11 @@
   </div>
 </div>
 
-<!-- FIREBASE CLOUD SYNC MODULE (Graceful Fallback if Config Absent) -->
+<!-- FIREBASE REAL-TIME CLOUD SYNC MODULE (Auth -> onSnapshot -> setDoc) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
   let db = null;
   let currentUser = null;
@@ -1078,11 +1105,16 @@
 
   async function initCloud() {
     try {
-      if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+        const b = document.getElementById('cloudSyncBadge');
+        if (b) b.textContent = 'Local Ready';
+        return;
+      }
       const cfg = JSON.parse(__firebase_config);
       const app = initializeApp(cfg);
       const auth = getAuth(app);
       db = getFirestore(app);
+
       if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
         const cred = await signInWithCustomToken(auth, __initial_auth_token);
         currentUser = cred.user;
@@ -1090,12 +1122,34 @@
         const cred = await signInAnonymously(auth);
         currentUser = cred.user;
       }
+
+      if (!currentUser) return;
       window.__cloudReady = true;
       const badge = document.getElementById('cloudSyncBadge');
-      if (badge) badge.textContent = 'Cloud Connected';
-      window.syncToCloud(false);
+      if (badge) badge.textContent = 'Live Cloud Connected';
+
+      // Listen in real-time to trips/YATRA-PURI-27 for auto-registered joinedMembers & co-editor edits
+      const shareCode = window.__getShareCode ? window.__getShareCode() : 'YATRA-PURI-27';
+      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'yatra_trips', shareCode);
+
+      onSnapshot(ref, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof window.__onCloudTripUpdate === 'function') {
+            window.__onCloudTripUpdate(data);
+          }
+        } else {
+          // Initialize document on first connect
+          window.syncToCloud(false);
+        }
+      }, (err) => {
+        const b = document.getElementById('cloudSyncBadge');
+        if (b) b.textContent = 'Offline Fallback';
+      });
     } catch (e) {
       window.__cloudReady = false;
+      const b = document.getElementById('cloudSyncBadge');
+      if (b) b.textContent = 'Local Ready';
     }
   }
 
@@ -1107,7 +1161,7 @@
         ...payload,
         updatedAt: new Date().toISOString(),
         owner: 'Prakash'
-      });
+      }, { merge: true });
       return true;
     } catch (e) {
       return false;
@@ -1118,7 +1172,7 @@
 </script>
 
 <script>
-  const STORE_KEY = 'yatra_ai_owner_prakash_v1';
+  const STORE_KEY = 'yatra_ai_owner_prakash_v2';
   const AVATAR_COLORS = ['#0D3B32', '#C59B27', '#1E4E79', '#8B3A3A', '#5B4B8A', '#2D6A4F'];
   const CAT_COLORS = { Hotel: '#0D3B32', Food: '#C59B27', Travel: '#1E4E79', 'Darshan/Entry': '#8B3A3A', Shopping: '#5B4B8A' };
 
@@ -1126,7 +1180,15 @@
     theme: 'ivory',
     mode: 'group',
     shareCode: 'YATRA-PURI-27',
-    coEditor: null, // null = ALL LOCKED (VIEW-ONLY), or member name (max 1)
+    coEditorId: null,       // null = All Locked
+    coEditorName: 'LOCKED', // 'LOCKED' or member name
+    joinedMembers: [
+      // Auto-registered members from Group App appear here with { id, name, joinedAt }
+      // Manual members have isManual: true
+      { id: 'manual_rohit', name: 'Rohit', joinedAt: 'Pre-added', isManual: true },
+      { id: 'manual_aman', name: 'Aman', joinedAt: 'Pre-added', isManual: true },
+      { id: 'manual_priya', name: 'Priya', joinedAt: 'Pre-added', isManual: true }
+    ],
     lastSynced: 'Not synced yet',
     auditLog: [
       { time: 'Just now', text: 'Owner Prakash locked all group members (View-Only).' }
@@ -1181,7 +1243,7 @@
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(window.__t);
-    window.__t = setTimeout(() => t.classList.remove('show'), 2200);
+    window.__t = setTimeout(() => t.classList.remove('show'), 2300);
   }
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1215,12 +1277,17 @@
   }
 
   /* =====================================================================
-     CLOUD SYNC & ACCESS CONTROL (CO-EDITOR DELEGATION)
+     CLOUD SYNC & LIVE JOINED MEMBERS AUTO-REGISTRATION
   ===================================================================== */
+  window.__getShareCode = () => state.shareCode;
+
   function getSyncPayload() {
     return {
       shareCode: state.shareCode,
-      coEditor: state.coEditor,
+      coEditorId: state.coEditorId,
+      coEditorName: state.coEditorName || 'LOCKED',
+      coEditor: state.coEditorId ? state.coEditorName : null,
+      joinedMembers: state.joinedMembers,
       mode: state.mode,
       trip: state.trip,
       activities: state.activities,
@@ -1229,6 +1296,41 @@
       packing: state.packing
     };
   }
+
+  // Real-time listener handler when friends join or Co-Editor makes edits
+  window.__onCloudTripUpdate = function(data) {
+    if (!data) return;
+    let changed = false;
+
+    // 1. Merge auto-registered joinedMembers from Firestore
+    if (Array.isArray(data.joinedMembers)) {
+      const existingIds = new Set(state.joinedMembers.map(m => m.id));
+      data.joinedMembers.forEach(jm => {
+        if (!jm || !jm.id || !jm.name) return;
+        if (!existingIds.has(jm.id)) {
+          state.joinedMembers.unshift(jm);
+          existingIds.add(jm.id);
+          if (!state.members.includes(jm.name)) state.members.push(jm.name);
+          const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          state.auditLog.unshift({ time: nowStr, text: `${jm.name} joined live via Group App!` });
+          if (state.auditLog.length > 10) state.auditLog.pop();
+          toast(`🟢 ${jm.name} joined the trip!`);
+          changed = true;
+        }
+      });
+    }
+
+    // 2. If Co-Editor edited activities or expenses, reflect them live
+    if (data.lastEditedBy && data.lastEditedBy !== 'Prakash') {
+      if (Array.isArray(data.activities)) { state.activities = data.activities; changed = true; }
+      if (Array.isArray(data.expenses)) { state.expenses = data.expenses; changed = true; }
+    }
+
+    if (changed) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderAll();
+    }
+  };
 
   async function syncToCloud(showFeedback = false) {
     const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
@@ -1245,18 +1347,40 @@
   }
   window.syncToCloud = syncToCloud;
 
-  function setCoEditor(nameOrNull) {
-    state.coEditor = nameOrNull;
+  // Select ONE Co-Editor by ID & Name (or null / 'LOCKED' for All Locked)
+  function setCoEditor(idOrNull, nameOrLocked) {
+    state.coEditorId = idOrNull;
+    state.coEditorName = idOrNull ? nameOrLocked : 'LOCKED';
     const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-    const entry = nameOrNull
-      ? `Granted Edit Access to ${nameOrNull} (Single Co-Editor).`
+    const entry = idOrNull
+      ? `Granted Co-Editor Edit Access to ${nameOrLocked}.`
       : `Revoked Co-Editor. All group members are LOCKED (View-Only).`;
     state.auditLog.unshift({ time: nowStr, text: entry });
-    if (state.auditLog.length > 8) state.auditLog.pop();
+    if (state.auditLog.length > 10) state.auditLog.pop();
     save(true);
     renderHeaderAndHero();
     renderAccess();
-    toast(nameOrNull ? `${nameOrNull} is now Co-Editor` : 'Everyone Locked (View-Only)');
+    toast(idOrNull ? `${nameOrLocked} is now Co-Editor` : 'Everyone Locked (View-Only)');
+  }
+
+  function addManualAccessMember() {
+    const inp = document.getElementById('inpAccessMember');
+    const name = inp.value.trim();
+    if (!name) return;
+    if (name.toLowerCase() === 'prakash') { toast('Prakash is already Owner'); return; }
+    if (!state.joinedMembers.some(m => m.name.toLowerCase() === name.toLowerCase())) {
+      state.joinedMembers.push({
+        id: 'manual_' + Date.now(),
+        name,
+        joinedAt: 'Manual',
+        isManual: true
+      });
+    }
+    if (!state.members.includes(name)) state.members.push(name);
+    inp.value = '';
+    save(true);
+    renderAll();
+    toast(`${name} added manually`);
   }
 
   function copyShareCode() {
@@ -1265,10 +1389,10 @@
   }
 
   function shareWhatsAppInvite() {
-    const roleMsg = state.coEditor
-      ? `Current Co-Editor: *${state.coEditor}* (Everyone else is View-Only).`
+    const roleMsg = state.coEditorId
+      ? `Current Co-Editor: *${state.coEditorName}* (Everyone else is View-Only).`
       : `Mode: *View-Only* (Locked by Owner Prakash).`;
-    const msg = `*YatraAI Trip Invite (Owner: Prakash)*\nTrip: ${state.trip.from} → ${state.trip.to}\nShare Code: *${state.shareCode}*\n${roleMsg}\nOpen the YatraAI Group Viewer app and enter this code to see the live plan!`;
+    const msg = `*YatraAI Trip Invite (Owner: Prakash)*\nTrip: ${state.trip.from} → ${state.trip.to}\nShare Code: *${state.shareCode}*\n${roleMsg}\nOpen the YatraAI Group App, enter your name & this code to join live!`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
@@ -1289,10 +1413,10 @@
     // Header pill
     const pill = document.getElementById('headerAccessPill');
     const pillTxt = document.getElementById('headerAccessText');
-    if (state.coEditor) {
+    if (state.coEditorId) {
       pill.classList.add('unlocked');
       pill.firstElementChild.textContent = '🔓';
-      pillTxt.textContent = `Co-Ed: ${state.coEditor}`;
+      pillTxt.textContent = `Co-Ed: ${state.coEditorName}`;
     } else {
       pill.classList.remove('unlocked');
       pill.firstElementChild.textContent = '🔒';
@@ -1304,41 +1428,47 @@
     const ic = document.getElementById('lockIconCircle');
     const bt = document.getElementById('lockBannerTitle');
     const bs = document.getElementById('lockBannerSub');
-    if (state.coEditor) {
+    if (state.coEditorId) {
       b.classList.add('delegated');
       ic.textContent = '🔓';
-      bt.textContent = `CO-EDITOR ACTIVE: ${state.coEditor.toUpperCase()}`;
-      bs.textContent = `Only Prakash & ${state.coEditor} can edit. All other members are locked.`;
+      bt.textContent = `CO-EDITOR ACTIVE: ${state.coEditorName.toUpperCase()}`;
+      bs.textContent = `Only Prakash & ${state.coEditorName} can edit. All other members are locked.`;
     } else {
       b.classList.remove('delegated');
       ic.textContent = '🔒';
       bt.textContent = 'ALL GROUP MEMBERS LOCKED (VIEW-ONLY)';
-      bs.textContent = 'Only Owner Prakash can edit. Group members can view the live plan.';
+      bs.textContent = 'Only Owner Prakash can edit. Friends auto-appear below when they join.';
     }
 
-    // Co-Editor Selector Cards (None + each non-owner member)
-    const others = state.members.filter(m => m.toLowerCase() !== 'prakash');
+    const liveCount = state.joinedMembers.filter(m => !m.isManual).length;
+    document.getElementById('joinedCountBadge').textContent = `${liveCount} Live · ${state.joinedMembers.length} Total`;
+
+    // Co-Editor Selector Cards: LOCKED option + every joined/manual member
     let html = `
-      <div class="coeditor-card ${!state.coEditor ? 'selected' : ''}" onclick="setCoEditor(null)">
+      <div class="coeditor-card ${!state.coEditorId ? 'selected' : ''}" onclick="setCoEditor(null, 'LOCKED')">
         <div class="bal-left">
           <span class="avatar" style="background:#0D3B32;">🔒</span>
           <div>
-            <div class="bal-name">None — Lock Everyone</div>
-            <div class="bal-sub">100% View-Only for all group members</div>
+            <div class="bal-name">All Locked (View-Only)</div>
+            <div class="bal-sub">No Co-Editor selected · 100% Owner Control</div>
           </div>
         </div>
         <div class="radio-dot"></div>
       </div>
     `;
-    others.forEach((m, i) => {
-      const sel = state.coEditor === m;
+
+    state.joinedMembers.forEach((m, i) => {
+      const sel = state.coEditorId === m.id;
+      const badge = m.isManual
+        ? `<span class="manual-badge">Manual</span>`
+        : `<span class="joined-badge"><span class="joined-dot"></span>Joined</span>`;
       html += `
-        <div class="coeditor-card ${sel ? 'selected' : ''}" onclick="setCoEditor('${m.replace(/'/g, "\\'")}')">
+        <div class="coeditor-card ${sel ? 'selected' : ''}" onclick="setCoEditor('${m.id.replace(/'/g, "\\'")}', '${m.name.replace(/'/g, "\\'")}')">
           <div class="bal-left">
-            <span class="avatar" style="background:${AVATAR_COLORS[(i + 1) % AVATAR_COLORS.length]};">${m[0].toUpperCase()}</span>
+            <span class="avatar" style="background:${AVATAR_COLORS[(i + 1) % AVATAR_COLORS.length]};">${m.name[0].toUpperCase()}</span>
             <div>
-              <div class="bal-name">${m}</div>
-              <div class="bal-sub">${sel ? 'Granted Edit Access (Co-Editor)' : 'Locked (View-Only)'}</div>
+              <div class="bal-name">${m.name} ${badge}</div>
+              <div class="bal-sub">${sel ? '✨ Active Co-Editor (Can Edit)' : 'Locked (View-Only)'} · ${m.joinedAt || 'Live'}</div>
             </div>
           </div>
           <div class="radio-dot"></div>
@@ -1349,7 +1479,7 @@
 
     // Audit Log
     document.getElementById('auditLogList').innerHTML = `
-      <div class="audit-row"><span><strong>Current Co-Editor:</strong> ${state.coEditor || 'None (All Locked)'}</span><span>${state.lastSynced}</span></div>
+      <div class="audit-row"><span><strong>Co-Editor:</strong> ${state.coEditorId ? state.coEditorName : 'LOCKED (All View-Only)'}</span><span>${state.lastSynced}</span></div>
       ${state.auditLog.map(l => `<div class="audit-row"><span>${l.text}</span><span style="flex-shrink:0;">${l.time}</span></div>`).join('')}
     `;
   }
@@ -1594,13 +1724,17 @@
     const n = document.getElementById('inpMember').value.trim();
     if (!n || state.members.includes(n)) return;
     state.members.push(n);
+    if (n.toLowerCase() !== 'prakash' && !state.joinedMembers.some(m => m.name.toLowerCase() === n.toLowerCase())) {
+      state.joinedMembers.push({ id: 'manual_' + Date.now(), name: n, joinedAt: 'Manual', isManual: true });
+    }
     document.getElementById('inpMember').value = '';
     save(); renderAll(); toast(`${n} added`);
   }
   function removeMember(n) {
     if (state.members.length <= 1 || n.toLowerCase() === 'prakash') return;
     state.members = state.members.filter(m => m !== n);
-    if (state.coEditor === n) state.coEditor = null;
+    state.joinedMembers = state.joinedMembers.filter(m => m.name !== n);
+    if (state.coEditorName === n) { state.coEditorId = null; state.coEditorName = 'LOCKED'; }
     save(); renderAll();
   }
   function setSplitType(t) {
