@@ -1,0 +1,1843 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="ivory">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>YatraAI Owner — Admin Control App | Owner: Prakash</title>
+<style>
+  /* =====================================================================
+     YATRA AI OWNER — ROYAL IVORY & EMERALD LUXURY DESIGN SYSTEM
+     Default: Royal Ivory (#F8F6F1) + Deep Emerald (#0D3B32) + Antique Gold (#C59B27)
+     Toggle:  Velvet Obsidian (#0B0D10) + Slate (#14181F) + Champagne Gold (#E5C158)
+     100% Pure Embedded CSS • ZERO External CDNs
+  ===================================================================== */
+  :root, [data-theme="ivory"] {
+    --bg-outer: #EAE5DC;
+    --bg: #F8F6F1;
+    --surface: #FFFFFF;
+    --surface-soft: #F2EFE8;
+    --surface-glass: rgba(255, 255, 255, 0.88);
+    --border: #E6E0D4;
+    --border-strong: #D5CBB7;
+    --primary: #0D3B32;
+    --primary-light: #15594B;
+    --primary-grad: linear-gradient(180deg, #165C4E 0%, #0D3B32 100%);
+    --primary-soft: rgba(13, 59, 50, 0.08);
+    --gold: #C59B27;
+    --gold-light: #DFBA4B;
+    --gold-grad: linear-gradient(180deg, #DFBA4B 0%, #C59B27 100%);
+    --gold-soft: rgba(197, 155, 39, 0.14);
+    --text: #181A18;
+    --text-muted: #5F635E;
+    --text-dim: #8A8D87;
+    --emerald: #137A56;
+    --emerald-soft: rgba(19, 122, 86, 0.11);
+    --ruby: #B83232;
+    --ruby-soft: rgba(184, 50, 50, 0.10);
+    --shadow-sm: 0 2px 8px rgba(13, 59, 50, 0.06);
+    --shadow-md: 0 10px 26px rgba(13, 59, 50, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 20px 50px rgba(13, 59, 50, 0.14);
+    --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    --serif: Georgia, 'Times New Roman', Times, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+  }
+
+  [data-theme="obsidian"] {
+    --bg-outer: #050608;
+    --bg: #0B0D10;
+    --surface: #14181F;
+    --surface-soft: #1B202A;
+    --surface-glass: rgba(20, 24, 31, 0.90);
+    --border: rgba(229, 193, 88, 0.16);
+    --border-strong: rgba(229, 193, 88, 0.36);
+    --primary: #E5C158;
+    --primary-light: #F2D479;
+    --primary-grad: linear-gradient(180deg, #F0D173 0%, #C59B27 100%);
+    --primary-soft: rgba(229, 193, 88, 0.12);
+    --gold: #E5C158;
+    --gold-light: #F5D984;
+    --gold-grad: linear-gradient(180deg, #F5D984 0%, #C9A02C 100%);
+    --gold-soft: rgba(229, 193, 88, 0.14);
+    --text: #F5F2EB;
+    --text-muted: #A9ADB5;
+    --text-dim: #737882;
+    --emerald: #34D399;
+    --emerald-soft: rgba(52, 211, 153, 0.14);
+    --ruby: #F87171;
+    --ruby-soft: rgba(248, 113, 113, 0.14);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.72);
+    --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg-outer);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .app-shell {
+    max-width: 460px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: 104px;
+    box-shadow: var(--shadow-lg), 0 0 0 1px var(--border);
+    overflow-x: hidden;
+  }
+
+  /* =====================================================================
+     STICKY HEADER
+  ===================================================================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px 9px;
+  }
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-mark {
+    width: 36px; height: 36px;
+    border-radius: 11px;
+    background: var(--primary-grad);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm), var(--inner-hi);
+    flex-shrink: 0;
+  }
+  [data-theme="obsidian"] .brand-mark svg { stroke: #0B0D10; }
+  .brand-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--text);
+  }
+  .owner-badge {
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2.5px 7px;
+    border-radius: 999px;
+    background: var(--gold-grad);
+    color: #14120B;
+    box-shadow: 0 2px 8px rgba(197, 155, 39, 0.28);
+    white-space: nowrap;
+  }
+  .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .access-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--primary);
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 5px 8px;
+    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .access-pill.unlocked {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .icon-btn {
+    width: 33px; height: 33px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s ease;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+
+  /* =====================================================================
+     CONTENT & TABS
+  ===================================================================== */
+  .main { padding: 13px 14px 16px; }
+  .tab-view { display: none; animation: viewIn 0.26s cubic-bezier(0.16, 1, 0.3, 1); }
+  .tab-view.active { display: block; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 15px 2px 8px;
+  }
+  .sec-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sec-meta {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-md);
+  }
+  .card-soft {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  /* =====================================================================
+     ARTISTIC HERO PAINTING CARD (PURI COASTAL SUNRISE SVG)
+  ===================================================================== */
+  .hero-art-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 13px;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    height: 218px;
+    background: #1C3D42;
+  }
+  .hero-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .wave-anim-1 { animation: waveDrift 7s ease-in-out infinite alternate; }
+  .wave-anim-2 { animation: waveDrift 5.2s ease-in-out infinite alternate-reverse; }
+  @keyframes waveDrift { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+  .bird-anim { animation: birdFloat 6s ease-in-out infinite; }
+  @keyframes birdFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(8px, -4px); } }
+
+  .hero-overlay {
+    position: relative; z-index: 2; height: 100%;
+    padding: 14px 15px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(9, 26, 23, 0.22) 0%, rgba(9, 26, 23, 0.08) 45%, rgba(9, 26, 23, 0.74) 100%);
+  }
+  .hero-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .route-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255, 255, 255, 0.90); color: #0D3B32;
+    font-size: 11px; font-weight: 800; padding: 4.5px 11px;
+    border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  }
+  .countdown-pill {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
+    background: rgba(13, 59, 50, 0.80); color: #F5E6B8;
+    border: 1px solid rgba(223, 186, 75, 0.45);
+    font-size: 10px; font-weight: 700; padding: 3.5px 9px;
+    border-radius: 999px; backdrop-filter: blur(6px);
+  }
+  .ring-wrap {
+    width: 66px; height: 66px; position: relative;
+    background: rgba(13, 38, 33, 0.64); border-radius: 50%;
+    backdrop-filter: blur(6px); border: 1px solid rgba(223, 186, 75, 0.45);
+    flex-shrink: 0;
+  }
+  .ring-svg { width: 66px; height: 66px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 5; }
+  .ring-fg { fill: none; stroke: #DFBA4B; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+  .ring-fg.over { stroke: #F87171; }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-pct { font-family: var(--serif); font-size: 13.5px; font-weight: 700; color: #FFFFFF; line-height: 1; }
+  .ring-lbl { font-size: 8px; letter-spacing: 0.5px; text-transform: uppercase; color: #E8D59C; margin-top: 2px; }
+  .hero-bottom { color: #FFFFFF; }
+  .hero-title { font-family: var(--serif); font-size: 21px; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+  .hero-sub { font-size: 11.5px; color: rgba(255, 248, 228, 0.92); margin-top: 2px; }
+
+  /* =====================================================================
+     TACTILE BUTTONS, TOGGLES & FORMS
+  ===================================================================== */
+  .seg-pill {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 13px; padding: 3.5px; margin-bottom: 12px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 10px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .seg-btn.active { background: var(--primary-grad); color: #FFFFFF; box-shadow: var(--shadow-sm), var(--inner-hi); }
+  [data-theme="obsidian"] .seg-btn.active { color: #0B0D10; }
+
+  .btn {
+    border: none; border-radius: 12px; font-family: var(--sans);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.2px;
+    padding: 10px 13px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: var(--shadow-sm), var(--inner-hi);
+    transition: transform 0.14s ease; text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-block { width: 100%; }
+  .btn-sm { padding: 7px 10px; font-size: 11px; border-radius: 10px; }
+  .btn-primary { background: var(--primary-grad); color: #FFFFFF; }
+  [data-theme="obsidian"] .btn-primary { color: #0B0D10; }
+  .btn-gold { background: var(--gold-grad); color: #161209; }
+  .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
+  .btn-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(19, 122, 86, 0.28); box-shadow: none; }
+  .btn-ruby { background: var(--ruby-soft); color: var(--ruby); border: 1px solid rgba(184, 50, 50, 0.28); box-shadow: none; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+
+  .field { margin-bottom: 9px; }
+  .field label {
+    display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.55px;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;
+  }
+  .input, .select {
+    width: 100%; background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 11px; padding: 9px 11px; font-size: 13px; color: var(--text);
+    font-family: var(--sans); outline: none; transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .input:focus, .select:focus { background: var(--surface); border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .select option { background: var(--surface); color: var(--text); }
+
+  /* =====================================================================
+     TIMELINE & ACTIVITY CARDS
+  ===================================================================== */
+  .day-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .day-pill {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+    border: 1px solid rgba(197, 155, 39, 0.3);
+  }
+  .act-card {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 14px; padding: 11px 12px; margin-bottom: 9px;
+  }
+  .act-card:last-child { margin-bottom: 0; }
+  .act-card.done { opacity: 0.62; }
+  .act-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+  .act-time { font-size: 10.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 6px; }
+  .act-cat { font-size: 9.5px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--gold-soft); color: var(--gold); }
+  .act-body { display: flex; align-items: flex-start; gap: 10px; }
+  .check-btn {
+    width: 22px; height: 22px; margin-top: 2px; border-radius: 7px;
+    border: 1.8px solid var(--border-strong); background: var(--surface);
+    color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .check-btn.done { background: var(--emerald); border-color: var(--emerald); }
+  .act-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .act-title.done { text-decoration: line-through; color: var(--text-dim); }
+  .act-loc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .act-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border); }
+  .act-cost { font-family: var(--serif); font-size: 13px; font-weight: 700; color: var(--text); }
+  .act-tools { display: flex; gap: 5px; }
+  .mini-btn {
+    min-width: 26px; height: 26px; padding: 0 6px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .mini-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .mini-btn.del:hover { color: var(--ruby); border-color: var(--ruby); }
+
+  /* Progress, Callouts, KPIs */
+  .bar-track { height: 7px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--primary-grad); transition: width 0.35s ease; }
+  .bar-fill.gold { background: var(--gold-grad); }
+
+  .callout { border-radius: 13px; padding: 11px 12px; border: 1px solid var(--border-strong); background: var(--gold-soft); margin-top: 10px; }
+  .callout.ok { background: var(--emerald-soft); border-color: rgba(19, 122, 86, 0.3); }
+  .callout.warn { background: var(--ruby-soft); border-color: rgba(184, 50, 50, 0.3); }
+  .callout-title { font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .callout-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+  .kpi { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px; text-align: center; }
+  .kpi-val { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--primary); }
+  .kpi-lbl { font-size: 9.5px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+  /* =====================================================================
+     ACCESS TAB — GROUP LOCK & CO-EDITOR DELEGATION
+  ===================================================================== */
+  .share-code-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface-soft); border: 1.5px dashed var(--gold);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+  }
+  .share-code-val {
+    font-family: var(--serif); font-size: 20px; font-weight: 700;
+    letter-spacing: 1.4px; color: var(--primary);
+  }
+  .lock-banner {
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    border: 1.5px solid var(--emerald);
+    background: var(--emerald-soft);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .lock-banner.delegated {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .lock-icon-circle {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--primary-grad); color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .lock-banner.delegated .lock-icon-circle { background: var(--gold-grad); color: #161209; }
+
+  .coeditor-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-radius: 13px;
+    border: 1.5px solid var(--border); background: var(--surface-soft);
+    margin-bottom: 8px; cursor: pointer; transition: all 0.18s ease;
+  }
+  .coeditor-card:last-child { margin-bottom: 0; }
+  .coeditor-card.selected {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    box-shadow: 0 4px 14px rgba(197, 155, 39, 0.16);
+  }
+  .radio-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .coeditor-card.selected .radio-dot { border-color: var(--gold); background: var(--gold); }
+  .coeditor-card.selected .radio-dot::after {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF;
+  }
+  .audit-row {
+    font-size: 11.5px; padding: 7px 0; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; gap: 8px; color: var(--text-muted);
+  }
+  .audit-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  /* Chips, Avatars, Split & Vault */
+  .add-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--surface-soft); border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 4px 10px 4px 4px; font-size: 12px; font-weight: 700;
+  }
+  .avatar {
+    width: 24px; height: 24px; border-radius: 50%; color: #FFFFFF;
+    font-family: var(--serif); font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .chip-x { border: none; background: transparent; color: var(--text-dim); font-size: 13px; font-weight: 700; cursor: pointer; }
+  .chip-x:hover { color: var(--ruby); }
+
+  .cb-wrap { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; }
+  .cb-item { display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; padding: 4px 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .cb-item input { accent-color: var(--primary); }
+
+  .bal-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 10px; background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 7px;
+  }
+  .bal-row:last-child { margin-bottom: 0; }
+  .bal-left { display: flex; align-items: center; gap: 9px; }
+  .bal-name { font-size: 13px; font-weight: 700; }
+  .bal-sub { font-size: 10.5px; color: var(--text-muted); }
+  .bal-pill { font-family: var(--serif); font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .bal-pos { background: var(--emerald-soft); color: var(--emerald); }
+  .bal-neg { background: var(--ruby-soft); color: var(--ruby); }
+  .bal-zero { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .settle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 12px; background: var(--emerald-soft);
+    border: 1px solid rgba(19, 122, 86, 0.25); margin-bottom: 7px; font-size: 12.5px; font-weight: 700;
+  }
+  .settle-amt { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--emerald); }
+  .exp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .exp-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .hotel-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .hotel-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .hotel-name { font-size: 13px; font-weight: 700; }
+  .hotel-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .hotel-price { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--primary); text-align: right; }
+
+  .sos-tile {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--ruby-soft); border: 1px solid rgba(184, 50, 50, 0.3);
+    border-radius: 13px; padding: 11px 6px; color: var(--ruby);
+  }
+  .sos-num { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.1; }
+  .sos-lbl { font-size: 9.5px; color: var(--text); font-weight: 700; margin-top: 2px; }
+
+  /* =====================================================================
+     FLOATING GLASS 5-TAB BOTTOM NAVIGATION BAR
+  ===================================================================== */
+  .bottom-nav-wrap {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 22px); max-width: 434px; z-index: 50;
+  }
+  .bottom-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: var(--surface-glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 5px; box-shadow: var(--shadow-lg);
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; gap: 2.5px;
+    padding: 7px 2px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .nav-btn.active { background: var(--primary-grad); color: #FFFFFF; box-shadow: var(--shadow-sm), var(--inner-hi); }
+  [data-theme="obsidian"] .nav-btn.active { color: #0B0D10; }
+
+  /* Modal & Toast */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(9, 14, 12, 0.58);
+    backdrop-filter: blur(5px); z-index: 80;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 460px; background: var(--surface);
+    border-top: 1px solid var(--border-strong); border-radius: 24px 24px 0 0;
+    padding: 15px 18px 26px; box-shadow: 0 -14px 42px rgba(0,0,0,0.3);
+    animation: slideUp 0.22s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .handle { width: 40px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 12px; }
+  .sheet-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+
+  .toast {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-90px);
+    background: var(--primary); color: #FFFFFF; font-size: 12px; font-weight: 700;
+    padding: 9px 18px; border-radius: 999px; box-shadow: var(--shadow-lg);
+    z-index: 100; transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1); white-space: nowrap;
+  }
+  [data-theme="obsidian"] .toast { color: #0B0D10; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .hidden { display: none !important; }
+  .muted { color: var(--text-muted); font-size: 11.5px; }
+  .spinner {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.35); border-top-color: #FFFFFF;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">Saved</div>
+
+<div class="app-shell">
+
+  <!-- STICKY TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F8F6F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4.5 20.5L12 16.5L19.5 20.5L12 2Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">YatraAI</span>
+            <span class="owner-badge">OWNER: PRAKASH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="headerAccessPill" class="access-pill" onclick="switchTab('access')" title="Manage Group Lock">
+          <span>🔒</span><span id="headerAccessText">All Locked</span>
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Ivory / Obsidian Theme" aria-label="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ============================================================
+         TAB 1: PLAN
+    ============================================================ -->
+    <section id="view-plan" class="tab-view active">
+
+      <!-- Custom Layered Inline SVG Coastal Sunrise Hero Painting -->
+      <div class="hero-art-card">
+        <svg class="hero-svg" viewBox="0 0 460 218" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E4A52"/>
+              <stop offset="38%" stop-color="#D98A55"/>
+              <stop offset="72%" stop-color="#F6CE88"/>
+              <stop offset="100%" stop-color="#FBE8B8"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="50%" cy="56%" r="34%">
+              <stop offset="0%" stop-color="#FFF7D6" stop-opacity="1"/>
+              <stop offset="35%" stop-color="#F9C962" stop-opacity="0.85"/>
+              <stop offset="75%" stop-color="#E8934A" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#E8934A" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22686E"/>
+              <stop offset="55%" stop-color="#0D3B32"/>
+              <stop offset="100%" stop-color="#07221D"/>
+            </linearGradient>
+          </defs>
+          <rect width="460" height="218" fill="url(#skyGrad)"/>
+          <circle cx="290" cy="114" r="95" fill="url(#sunGlow)"/>
+          <circle cx="290" cy="114" r="28" fill="#FFF2BE"/>
+          <g class="bird-anim" stroke="#3A281E" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.65">
+            <path d="M120 54 Q126 48 132 54 Q138 48 144 54"/>
+            <path d="M150 42 Q155 37 160 42 Q165 37 170 42"/>
+            <path d="M210 64 Q214 60 218 64 Q222 60 226 64"/>
+          </g>
+          <path d="M0 140 Q75 110 160 132 T340 126 T460 136 L460 158 L0 158 Z" fill="#8C5947" opacity="0.48"/>
+          <path d="M0 146 Q95 122 195 140 T390 132 L460 144 L460 164 L0 164 Z" fill="#3B473F" opacity="0.68"/>
+          <!-- Jagannath Temple Shikhara Silhouette -->
+          <g transform="translate(88, 70)" fill="#182B27">
+            <path d="M22 76 L26 24 Q33 6 40 24 L44 76 Z"/>
+            <ellipse cx="33" cy="13" rx="6" ry="3"/>
+            <path d="M33 2 L35 11 L31 11 Z"/>
+            <circle cx="33" cy="3" r="3" fill="none" stroke="#DFBA4B" stroke-width="1.2"/>
+            <path d="M33 3 L52 0 L46 7 L33 6 Z" fill="#D94A38"/>
+            <path d="M46 76 L50 46 L68 46 L72 76 Z"/>
+            <path d="M48 46 L59 34 L70 46 Z"/>
+            <path d="M51 39 L59 30 L67 39 Z"/>
+            <rect x="16" y="72" width="62" height="10" rx="1"/>
+          </g>
+          <rect x="0" y="146" width="460" height="72" fill="url(#seaGrad)"/>
+          <g fill="#FDE4A0" opacity="0.42">
+            <rect x="262" y="151" width="56" height="3" rx="1.5"/>
+            <rect x="252" y="159" width="76" height="3" rx="1.5"/>
+            <rect x="268" y="168" width="44" height="2.5" rx="1.2"/>
+            <rect x="246" y="177" width="88" height="3" rx="1.5"/>
+          </g>
+          <path class="wave-anim-1" d="M-20 164 Q40 154 100 164 T220 164 T340 164 T480 164 L480 218 L-20 218 Z" fill="#125046" opacity="0.65"/>
+          <path class="wave-anim-2" d="M-20 182 Q55 172 130 182 T280 182 T480 182 L480 218 L-20 218 Z" fill="#0B332C" opacity="0.82"/>
+          <!-- Swaying Palm Silhouette -->
+          <g fill="#0A1E1B">
+            <path d="M402 218 Q395 166 410 116 L417 117 Q404 166 412 218 Z"/>
+            <path d="M412 116 Q386 102 364 116 Q388 110 412 120 Z"/>
+            <path d="M412 116 Q390 86 368 86 Q392 96 412 116 Z"/>
+            <path d="M413 116 Q438 94 458 102 Q436 104 413 120 Z"/>
+            <path d="M413 116 Q432 80 454 76 Q432 90 413 116 Z"/>
+          </g>
+        </svg>
+
+        <div class="hero-overlay">
+          <div class="hero-top-row">
+            <div>
+              <div class="route-pill" id="heroRoutePill">Rourkela → Puri</div><br/>
+              <div class="countdown-pill" id="heroCountdown">⏳ 9 Days to Go</div>
+            </div>
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 66 66">
+                <circle class="ring-bg" cx="33" cy="33" r="27"/>
+                <circle id="heroRingFg" class="ring-fg" cx="33" cy="33" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"/>
+              </svg>
+              <div class="ring-center">
+                <div id="heroRingPct" class="ring-pct">0%</div>
+                <div class="ring-lbl">Budget</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <h1 class="hero-title" id="heroTitle">Puri Coastal Yatra</h1>
+            <div class="hero-sub" id="heroSub">2 Days · 1 Night · Total Budget ₹6,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solo vs Group Segmented Toggle -->
+      <div class="seg-pill">
+        <button id="modeSoloBtn" class="seg-btn" onclick="setMode('solo')">Solo Mode</button>
+        <button id="modeGroupBtn" class="seg-btn active" onclick="setMode('group')">Group Mode</button>
+      </div>
+
+      <div class="card-soft" style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <div id="modeBannerTitle" style="font-size:12px; font-weight:800; color:var(--primary);">Group Mode Active</div>
+          <div id="modeBannerSub" class="muted">4 travelers · 2 double rooms recommended</div>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="openActivityModal(null)">+ Activity</button>
+      </div>
+
+      <!-- Gemini AI Trip Generator -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="sec-title" style="font-size:15px;">Gemini AI Trip Generator</div>
+          <span class="day-pill">Owner AI</span>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>From City</label><input id="aiFrom" class="input" value="Rourkela"/></div>
+          <div class="field"><label>To City</label><input id="aiTo" class="input" value="Puri"/></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Days</label><input id="aiDays" class="input" type="number" min="1" max="10" value="2"/></div>
+          <div class="field"><label>Budget (₹)</label><input id="aiBudget" class="input" type="number" min="500" step="500" value="6000"/></div>
+          <div class="field"><label>Travelers</label><input id="aiPax" class="input" type="number" min="1" max="20" value="4"/></div>
+        </div>
+        <button id="aiGenBtn" class="btn btn-primary btn-block" onclick="generateAITrip()">Generate / Optimize AI Itinerary</button>
+      </div>
+
+      <!-- Day-by-Day Timeline -->
+      <div class="sec-head">
+        <h2 class="sec-title">Day-by-Day Timeline</h2>
+        <span class="sec-meta" id="planProgressLabel">0% Done</span>
+      </div>
+      <div class="bar-track" style="margin-bottom:12px;"><div id="planProgressBar" class="bar-fill gold" style="width:0%;"></div></div>
+      <div id="timelineWrap"></div>
+
+    </section>
+
+    <!-- ============================================================
+         TAB 2: STAY
+    ============================================================ -->
+    <section id="view-stay" class="tab-view">
+
+      <div class="sec-head" style="margin-top:2px;">
+        <h2 class="sec-title">24-Hr Hotel & Early Check-in</h2>
+        <span class="sec-meta">Calculator</span>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field"><label>Your Check-in</label><input id="hcIn" class="input" type="time" value="07:00" onchange="calcStay()"/></div>
+          <div class="field"><label>Hotel Std Check-in</label><input id="hcStd" class="input" type="time" value="09:00" onchange="calcStay()"/></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Check-out (Next Day)</label><input id="hcOut" class="input" type="time" value="07:00" onchange="calcStay()"/></div>
+          <div class="field"><label>Rate / Room (₹)</label><input id="hcRate" class="input" type="number" min="300" step="100" value="1000" oninput="calcStay()"/></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Guests</label><input id="hcGuests" class="input" type="number" min="1" max="20" value="4" oninput="calcStay()"/></div>
+          <div class="field">
+            <label>GST %</label>
+            <select id="hcGst" class="select" onchange="calcStay()">
+              <option value="0">0%</option><option value="5">5%</option><option value="12" selected>12%</option><option value="18">18%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Early Fee</label>
+            <select id="hcEarly" class="select" onchange="calcStay()">
+              <option value="0">Free</option><option value="25" selected>25% Fee</option><option value="50">50% Fee</option>
+            </select>
+          </div>
+        </div>
+        <div id="hcBanner" class="callout"></div>
+        <div class="grid-3" style="margin-top:10px;">
+          <div class="kpi"><div id="hcHours" class="kpi-val">24 hrs</div><div class="kpi-lbl">Total Stay</div></div>
+          <div class="kpi"><div id="hcRooms" class="kpi-val">2 Rooms</div><div class="kpi-lbl">Rooms (2/rm)</div></div>
+          <div class="kpi"><div id="hcGrand" class="kpi-val">₹2,800</div><div class="kpi-lbl">Grand Total</div></div>
+        </div>
+        <div id="hcPerPerson" class="muted" style="text-align:center; margin-top:8px; font-weight:700;">Per Person: ₹700</div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Puri Hotel Comparison</h2>
+        <span class="sec-meta">Verified Picks</span>
+      </div>
+      <div class="card">
+        <div class="hotel-row">
+          <div><div class="hotel-name">Nilachal Bhakta Nivas</div><div class="hotel-meta">Grand Road · True 24-Hr Tariff · Families Only</div></div>
+          <div><div class="hotel-price">₹600–₹1,140</div><div class="hotel-meta" style="color:var(--emerald); font-weight:700;">24-Hr Cycle ✓</div></div>
+        </div>
+        <div class="hotel-row">
+          <div><div class="hotel-name">Hotel Aavaas (Baliapanda)</div><div class="hotel-meta">9:00 AM In – 7:00 AM Out (22 hrs)</div></div>
+          <div><div class="hotel-price">₹1,027+</div><div class="hotel-meta" style="color:var(--ruby); font-weight:700;">2-hr Early Gap</div></div>
+        </div>
+        <div class="hotel-row">
+          <div><div class="hotel-name">Mahadev Ashram</div><div class="hotel-meta">300m from Jagannath Temple · Budget Stay</div></div>
+          <div><div class="hotel-price">₹670+</div><div class="hotel-meta" style="color:var(--gold); font-weight:700;">Call to Confirm</div></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Fuel & Transit Estimator</h2>
+        <span class="sec-meta">Road Trip</span>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field"><label>Distance (km)</label><input id="fuDist" class="input" type="number" value="508" oninput="calcFuel()"/></div>
+          <div class="field"><label>Mileage (km/L)</label><input id="fuMil" class="input" type="number" value="18" oninput="calcFuel()"/></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Fuel Price (₹/L)</label><input id="fuPrice" class="input" type="number" value="102" oninput="calcFuel()"/></div>
+          <div class="field"><label>Toll & Parking (₹)</label><input id="fuToll" class="input" type="number" value="450" oninput="calcFuel()"/></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="kpi"><div id="fuTotal" class="kpi-val">₹3,329</div><div class="kpi-lbl">Total Travel</div></div>
+          <div class="kpi"><div id="fuShare" class="kpi-val">₹832</div><div class="kpi-lbl">Per Person</div></div>
+        </div>
+        <button class="btn btn-gold btn-block" onclick="addFuelToSplit()">1-Tap Add to Split</button>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Quick Route Links</h2>
+        <span class="sec-meta">Google Maps</span>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Puri+Beach+Odisha">Puri Beach ↗</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jagannath+Temple+Puri">Jagannath Temple ↗</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Puri+Railway+Station">Puri Station ↗</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Konark+Sun+Temple">Konark Temple ↗</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         TAB 3: SPLIT
+    ============================================================ -->
+    <section id="view-split" class="tab-view">
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+          <div class="sec-title" style="font-size:15px;">Group Members</div>
+          <span id="memberCount" class="day-pill">4 Members</span>
+        </div>
+        <div class="add-row">
+          <input id="inpMember" class="input" placeholder="Add member name..." onkeydown="if(event.key==='Enter') addMember()"/>
+          <button class="btn btn-primary" onclick="addMember()">Add</button>
+        </div>
+        <div id="memberChips" class="chips"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" style="font-size:15px; margin-bottom:10px;">Add Expense</div>
+        <div class="grid-2">
+          <div class="field"><label>Description</label><input id="expDesc" class="input" placeholder="Hotel Room"/></div>
+          <div class="field"><label>Amount (₹)</label><input id="expAmt" class="input" type="number" min="1" placeholder="1200"/></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Category</label>
+            <select id="expCat" class="select">
+              <option value="Hotel">Hotel</option><option value="Food">Food</option>
+              <option value="Travel">Travel</option><option value="Darshan/Entry">Darshan/Entry</option>
+              <option value="Shopping">Shopping</option>
+            </select>
+          </div>
+          <div class="field"><label>Paid By</label><select id="expPaid" class="select"></select></div>
+        </div>
+        <div class="seg-pill" style="margin-bottom:8px;">
+          <button type="button" id="spEqBtn" class="seg-btn active" onclick="setSplitType('equal')">Equal Split</button>
+          <button type="button" id="spCuBtn" class="seg-btn" onclick="setSplitType('custom')">Select People</button>
+        </div>
+        <div id="spCustomBox" class="cb-wrap hidden" style="margin-bottom:10px;"></div>
+        <button class="btn btn-primary btn-block" onclick="addExpense()">Save & Split Expense</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+          <div class="sec-title" style="font-size:15px;">Category Breakdown</div>
+          <div id="splitTotalSpend" style="font-family:var(--serif); font-size:17px; font-weight:700; color:var(--primary);">₹0</div>
+        </div>
+        <div id="catBars"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Net Balance Sheet</h2>
+        <span class="sec-meta">Real-Time</span>
+      </div>
+      <div class="card" id="balSheet"></div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Who Pays Whom</h2>
+        <span class="sec-meta">Min Transactions</span>
+      </div>
+      <div class="card">
+        <div id="settleList"></div>
+        <div class="action-row" style="margin-top:10px; margin-bottom:0;">
+          <button class="btn btn-emerald" onclick="shareWhatsApp()">Share WhatsApp</button>
+          <button class="btn btn-ghost" onclick="exportSplitJSON()">Copy JSON</button>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Expense History</h2>
+        <button class="chip-x" style="color:var(--ruby); font-size:11px;" onclick="clearExpenses()">Clear All</button>
+      </div>
+      <div class="card" id="expHistory"></div>
+
+    </section>
+
+    <!-- ============================================================
+         TAB 4: ACCESS (GROUP LOCK & SINGLE CO-EDITOR DELEGATION)
+    ============================================================ -->
+    <section id="view-access" class="tab-view">
+
+      <!-- Global Lock Status Banner -->
+      <div id="lockStatusBanner" class="lock-banner">
+        <div class="lock-icon-circle" id="lockIconCircle">🔒</div>
+        <div>
+          <div id="lockBannerTitle" style="font-family:var(--serif); font-size:15px; font-weight:700; color:var(--text);">ALL GROUP MEMBERS LOCKED (VIEW-ONLY)</div>
+          <div id="lockBannerSub" class="muted">Only Owner Prakash can edit. Group members can view the live plan.</div>
+        </div>
+      </div>
+
+      <!-- Trip Share Code Card -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+          <div class="sec-title" style="font-size:15px;">Trip Share Code</div>
+          <span id="cloudSyncBadge" class="day-pill">Local Ready</span>
+        </div>
+        <div class="share-code-box">
+          <div>
+            <div class="muted" style="font-size:10px; text-transform:uppercase; font-weight:700;">Share with Group Viewer App</div>
+            <div id="shareCodeDisplay" class="share-code-val">YATRA-PURI-27</div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="copyShareCode()">Copy Code</button>
+        </div>
+        <div class="action-row" style="margin-bottom:8px;">
+          <button class="btn btn-emerald" onclick="shareWhatsAppInvite()">WhatsApp Invite</button>
+          <button class="btn btn-primary" onclick="syncToCloud(true)">Sync Now</button>
+        </div>
+        <button class="btn btn-ghost btn-block btn-sm" onclick="copyOfflineSyncCode()">Copy Offline Sync Code (Backup for Group App)</button>
+      </div>
+
+      <!-- Select ONE Co-Editor -->
+      <div class="sec-head">
+        <h2 class="sec-title">Select ONE Co-Editor</h2>
+        <span class="sec-meta">Max 1 Delegated</span>
+      </div>
+      <div class="card">
+        <p class="muted" style="margin-bottom:10px;">Grant temporary edit access to <strong>at most one</strong> group member. Revoke or switch anytime.</p>
+        <div id="coEditorList"></div>
+      </div>
+
+      <!-- Audit Log -->
+      <div class="sec-head">
+        <h2 class="sec-title">Access & Sync Audit Log</h2>
+        <span class="sec-meta">Live Trail</span>
+      </div>
+      <div class="card" id="auditLogList"></div>
+
+    </section>
+
+    <!-- ============================================================
+         TAB 5: VAULT
+    ============================================================ -->
+    <section id="view-vault" class="tab-view">
+
+      <div class="sec-head" style="margin-top:2px;">
+        <h2 class="sec-title">Booking & PNR Vault</h2>
+        <span class="sec-meta">Owner Vault</span>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field"><label>Label</label><input id="vkLabel" class="input" placeholder="Train PNR / Hotel ID"/></div>
+          <div class="field"><label>Value</label><input id="vkValue" class="input" placeholder="4218934512"/></div>
+        </div>
+        <button class="btn btn-primary btn-block" style="margin-bottom:11px;" onclick="addVaultNote()">Save to Vault</button>
+        <div id="pnrList"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Smart Packing Checklist</h2>
+        <span class="sec-meta" id="packPct">0% Packed</span>
+      </div>
+      <div class="card">
+        <div class="bar-track" style="margin-bottom:10px;"><div id="packBar" class="bar-fill gold" style="width:0%;"></div></div>
+        <div class="add-row">
+          <input id="inpPack" class="input" placeholder="Add packing item..." onkeydown="if(event.key==='Enter') addPackItem()"/>
+          <button class="btn btn-primary" onclick="addPackItem()">+</button>
+        </div>
+        <div id="packList"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">SOS Quick Dial</h2>
+        <span class="sec-meta">24/7 Emergency</span>
+      </div>
+      <div class="card">
+        <div class="grid-3" style="margin-bottom:10px;">
+          <a class="sos-tile" href="tel:112"><div class="sos-num">112</div><div class="sos-lbl">Emergency</div></a>
+          <a class="sos-tile" href="tel:100"><div class="sos-num">100</div><div class="sos-lbl">Police</div></a>
+          <a class="sos-tile" href="tel:108"><div class="sos-num">108</div><div class="sos-lbl">Ambulance</div></a>
+        </div>
+        <button class="btn btn-ruby btn-block" onclick="copyLiveGPS()">Copy Live GPS Location</button>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Saved Trips Manager</h2>
+        <span class="sec-meta">Snapshots</span>
+      </div>
+      <div class="card">
+        <div class="add-row">
+          <input id="inpSnapName" class="input" placeholder="Snapshot name (e.g. Puri Dec)"/>
+          <button class="btn btn-gold" onclick="saveTripSnapshot()">Save</button>
+        </div>
+        <div id="savedTripsList"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FLOATING GLASS 5-TAB BOTTOM NAV -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button id="nav-plan" class="nav-btn active" onclick="switchTab('plan')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Plan</span>
+      </button>
+      <button id="nav-stay" class="nav-btn" onclick="switchTab('stay')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v11M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="7" cy="11" r="2"/></svg>
+        <span>Stay</span>
+      </button>
+      <button id="nav-split" class="nav-btn" onclick="switchTab('split')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Split</span>
+      </button>
+      <button id="nav-access" class="nav-btn" onclick="switchTab('access')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Access</span>
+      </button>
+      <button id="nav-vault" class="nav-btn" onclick="switchTab('vault')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+        <span>Vault</span>
+      </button>
+    </nav>
+  </div>
+
+</div>
+
+<!-- ADD / EDIT ACTIVITY MODAL -->
+<div id="modalAct" class="modal-bg" onclick="if(event.target===this) closeModal('modalAct')">
+  <div class="modal-sheet">
+    <div class="handle"></div>
+    <div id="modalActTitle" class="sheet-title">Add Activity</div>
+    <input type="hidden" id="editActId"/>
+    <div class="grid-2">
+      <div class="field"><label>Day</label><select id="actDay" class="select"><option value="1">Day 1</option><option value="2">Day 2</option><option value="3">Day 3</option></select></div>
+      <div class="field"><label>Time</label><input id="actTime" class="input" value="04:00 PM"/></div>
+    </div>
+    <div class="field"><label>Title</label><input id="actTitle" class="input" placeholder="e.g. Puri Beach Walk"/></div>
+    <div class="field"><label>Location</label><input id="actLoc" class="input" placeholder="e.g. Golden Beach, Baliapanda"/></div>
+    <div class="grid-2">
+      <div class="field"><label>Category</label><select id="actCat" class="select"><option>Darshan</option><option>Hotel</option><option>Travel</option><option>Food</option><option>Beach</option></select></div>
+      <div class="field"><label>Cost (₹)</label><input id="actCost" class="input" type="number" value="200"/></div>
+    </div>
+    <div class="action-row" style="margin-bottom:0;">
+      <button class="btn btn-ghost" onclick="closeModal('modalAct')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveActivity()">Save Activity</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE CLOUD SYNC MODULE (Graceful Fallback if Config Absent) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  let db = null;
+  let currentUser = null;
+  const appId = typeof __app_id !== 'undefined' ? __app_id : 'yatra-ai-default';
+
+  async function initCloud() {
+    try {
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+      const cfg = JSON.parse(__firebase_config);
+      const app = initializeApp(cfg);
+      const auth = getAuth(app);
+      db = getFirestore(app);
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+        currentUser = cred.user;
+      } else {
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+      }
+      window.__cloudReady = true;
+      const badge = document.getElementById('cloudSyncBadge');
+      if (badge) badge.textContent = 'Cloud Connected';
+      window.syncToCloud(false);
+    } catch (e) {
+      window.__cloudReady = false;
+    }
+  }
+
+  window.__pushFirestore = async function(shareCode, payload) {
+    if (!db || !currentUser) return false;
+    try {
+      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'yatra_trips', shareCode);
+      await setDoc(ref, {
+        ...payload,
+        updatedAt: new Date().toISOString(),
+        owner: 'Prakash'
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  initCloud();
+</script>
+
+<script>
+  const STORE_KEY = 'yatra_ai_owner_prakash_v1';
+  const AVATAR_COLORS = ['#0D3B32', '#C59B27', '#1E4E79', '#8B3A3A', '#5B4B8A', '#2D6A4F'];
+  const CAT_COLORS = { Hotel: '#0D3B32', Food: '#C59B27', Travel: '#1E4E79', 'Darshan/Entry': '#8B3A3A', Shopping: '#5B4B8A' };
+
+  const DEFAULT_STATE = {
+    theme: 'ivory',
+    mode: 'group',
+    shareCode: 'YATRA-PURI-27',
+    coEditor: null, // null = ALL LOCKED (VIEW-ONLY), or member name (max 1)
+    lastSynced: 'Not synced yet',
+    auditLog: [
+      { time: 'Just now', text: 'Owner Prakash locked all group members (View-Only).' }
+    ],
+    trip: {
+      from: 'Rourkela', to: 'Puri', days: 2, budget: 6000, countdown: 9,
+      title: 'Puri Coastal Yatra'
+    },
+    activities: [
+      { id: 1, day: 1, time: '07:00 AM', title: 'Arrive at Puri Station', loc: 'Puri Railway Station', cat: 'Travel', cost: 150, done: false },
+      { id: 2, day: 1, time: '09:00 AM', title: 'Hotel Check-In & Freshen Up', loc: 'Nilachal Bhakta Nivas, Grand Road', cat: 'Hotel', cost: 2000, done: false },
+      { id: 3, day: 1, time: '11:00 AM', title: 'Shree Jagannath Darshan', loc: 'Jagannath Temple & Ananda Bazar', cat: 'Darshan', cost: 500, done: false },
+      { id: 4, day: 1, time: '05:15 PM', title: 'Sunset at Golden Beach', loc: 'Blue Flag Beach, Puri', cat: 'Beach', cost: 0, done: false },
+      { id: 5, day: 2, time: '07:00 AM', title: 'Morning Check-Out', loc: 'Collect ID & Luggage', cat: 'Hotel', cost: 0, done: false },
+      { id: 6, day: 2, time: '09:30 AM', title: 'Khaja & Return Journey', loc: 'Puri Station to Rourkela', cat: 'Food', cost: 450, done: false }
+    ],
+    members: ['Prakash', 'Rohit', 'Aman', 'Priya'],
+    expenses: [
+      { id: 101, desc: 'Rooms (2 Double)', amt: 2000, cat: 'Hotel', paidBy: 'Prakash', split: ['Prakash', 'Rohit', 'Aman', 'Priya'] },
+      { id: 102, desc: 'Train Tickets', amt: 1280, cat: 'Travel', paidBy: 'Rohit', split: ['Prakash', 'Rohit', 'Aman', 'Priya'] },
+      { id: 103, desc: 'Mahaprasad & Tea', amt: 620, cat: 'Food', paidBy: 'Aman', split: ['Prakash', 'Rohit', 'Aman', 'Priya'] }
+    ],
+    splitType: 'equal',
+    packing: [
+      { id: 1, text: 'Aadhaar Card / Govt ID', done: true },
+      { id: 2, text: 'Train Ticket PDF', done: true },
+      { id: 3, text: 'Traditional Temple Wear', done: false },
+      { id: 4, text: 'Sunglasses & Sunscreen', done: false },
+      { id: 5, text: 'Power Bank & Charger', done: false }
+    ],
+    vaultNotes: [
+      { id: 1, label: 'Hotel Booking ID', value: 'NBN-PURI-2026-441' },
+      { id: 2, label: 'Emergency Contact', value: '+91 98765 43210' }
+    ],
+    savedTrips: []
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const r = localStorage.getItem(STORE_KEY);
+      if (r) return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(r));
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+  function save(triggerCloud = true) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    if (triggerCloud) syncToCloud(false);
+  }
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function copyText(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'ivory' ? 'obsidian' : 'ivory';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    save(false);
+    toast(state.theme === 'ivory' ? 'Royal Ivory Theme' : 'Velvet Obsidian Theme');
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    save();
+    renderHeaderAndHero();
+    calcStay();
+    toast(m === 'solo' ? 'Solo Mode Active' : 'Group Mode Active');
+  }
+
+  /* =====================================================================
+     CLOUD SYNC & ACCESS CONTROL (CO-EDITOR DELEGATION)
+  ===================================================================== */
+  function getSyncPayload() {
+    return {
+      shareCode: state.shareCode,
+      coEditor: state.coEditor,
+      mode: state.mode,
+      trip: state.trip,
+      activities: state.activities,
+      members: state.members,
+      expenses: state.expenses,
+      packing: state.packing
+    };
+  }
+
+  async function syncToCloud(showFeedback = false) {
+    const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    let ok = false;
+    if (typeof window.__pushFirestore === 'function') {
+      ok = await window.__pushFirestore(state.shareCode, getSyncPayload());
+    }
+    state.lastSynced = ok ? `Cloud · ${nowStr}` : `Local · ${nowStr}`;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    const badge = document.getElementById('cloudSyncBadge');
+    if (badge) badge.textContent = ok ? `Synced ${nowStr}` : `Local ${nowStr}`;
+    renderAccess();
+    if (showFeedback) toast(ok ? 'Synced to Cloud Live!' : 'Saved locally (Use Offline Sync Code)');
+  }
+  window.syncToCloud = syncToCloud;
+
+  function setCoEditor(nameOrNull) {
+    state.coEditor = nameOrNull;
+    const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    const entry = nameOrNull
+      ? `Granted Edit Access to ${nameOrNull} (Single Co-Editor).`
+      : `Revoked Co-Editor. All group members are LOCKED (View-Only).`;
+    state.auditLog.unshift({ time: nowStr, text: entry });
+    if (state.auditLog.length > 8) state.auditLog.pop();
+    save(true);
+    renderHeaderAndHero();
+    renderAccess();
+    toast(nameOrNull ? `${nameOrNull} is now Co-Editor` : 'Everyone Locked (View-Only)');
+  }
+
+  function copyShareCode() {
+    copyText(state.shareCode);
+    toast(`Copied: ${state.shareCode}`);
+  }
+
+  function shareWhatsAppInvite() {
+    const roleMsg = state.coEditor
+      ? `Current Co-Editor: *${state.coEditor}* (Everyone else is View-Only).`
+      : `Mode: *View-Only* (Locked by Owner Prakash).`;
+    const msg = `*YatraAI Trip Invite (Owner: Prakash)*\nTrip: ${state.trip.from} → ${state.trip.to}\nShare Code: *${state.shareCode}*\n${roleMsg}\nOpen the YatraAI Group Viewer app and enter this code to see the live plan!`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function copyOfflineSyncCode() {
+    try {
+      const json = JSON.stringify(getSyncPayload());
+      const encoded = 'YATRA1:' + btoa(unescape(encodeURIComponent(json)));
+      copyText(encoded);
+      toast('Offline Sync Code copied! Paste in Group App');
+    } catch (e) {
+      toast('Could not encode sync code');
+    }
+  }
+
+  function renderAccess() {
+    document.getElementById('shareCodeDisplay').textContent = state.shareCode;
+
+    // Header pill
+    const pill = document.getElementById('headerAccessPill');
+    const pillTxt = document.getElementById('headerAccessText');
+    if (state.coEditor) {
+      pill.classList.add('unlocked');
+      pill.firstElementChild.textContent = '🔓';
+      pillTxt.textContent = `Co-Ed: ${state.coEditor}`;
+    } else {
+      pill.classList.remove('unlocked');
+      pill.firstElementChild.textContent = '🔒';
+      pillTxt.textContent = 'All Locked';
+    }
+
+    // Lock Banner
+    const b = document.getElementById('lockStatusBanner');
+    const ic = document.getElementById('lockIconCircle');
+    const bt = document.getElementById('lockBannerTitle');
+    const bs = document.getElementById('lockBannerSub');
+    if (state.coEditor) {
+      b.classList.add('delegated');
+      ic.textContent = '🔓';
+      bt.textContent = `CO-EDITOR ACTIVE: ${state.coEditor.toUpperCase()}`;
+      bs.textContent = `Only Prakash & ${state.coEditor} can edit. All other members are locked.`;
+    } else {
+      b.classList.remove('delegated');
+      ic.textContent = '🔒';
+      bt.textContent = 'ALL GROUP MEMBERS LOCKED (VIEW-ONLY)';
+      bs.textContent = 'Only Owner Prakash can edit. Group members can view the live plan.';
+    }
+
+    // Co-Editor Selector Cards (None + each non-owner member)
+    const others = state.members.filter(m => m.toLowerCase() !== 'prakash');
+    let html = `
+      <div class="coeditor-card ${!state.coEditor ? 'selected' : ''}" onclick="setCoEditor(null)">
+        <div class="bal-left">
+          <span class="avatar" style="background:#0D3B32;">🔒</span>
+          <div>
+            <div class="bal-name">None — Lock Everyone</div>
+            <div class="bal-sub">100% View-Only for all group members</div>
+          </div>
+        </div>
+        <div class="radio-dot"></div>
+      </div>
+    `;
+    others.forEach((m, i) => {
+      const sel = state.coEditor === m;
+      html += `
+        <div class="coeditor-card ${sel ? 'selected' : ''}" onclick="setCoEditor('${m.replace(/'/g, "\\'")}')">
+          <div class="bal-left">
+            <span class="avatar" style="background:${AVATAR_COLORS[(i + 1) % AVATAR_COLORS.length]};">${m[0].toUpperCase()}</span>
+            <div>
+              <div class="bal-name">${m}</div>
+              <div class="bal-sub">${sel ? 'Granted Edit Access (Co-Editor)' : 'Locked (View-Only)'}</div>
+            </div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+      `;
+    });
+    document.getElementById('coEditorList').innerHTML = html;
+
+    // Audit Log
+    document.getElementById('auditLogList').innerHTML = `
+      <div class="audit-row"><span><strong>Current Co-Editor:</strong> ${state.coEditor || 'None (All Locked)'}</span><span>${state.lastSynced}</span></div>
+      ${state.auditLog.map(l => `<div class="audit-row"><span>${l.text}</span><span style="flex-shrink:0;">${l.time}</span></div>`).join('')}
+    `;
+  }
+
+  /* =====================================================================
+     PLAN TAB & GEMINI AI
+  ===================================================================== */
+  function renderHeaderAndHero() {
+    const t = state.trip;
+    const isSolo = state.mode === 'solo';
+    document.getElementById('heroRoutePill').textContent = `${t.from} → ${t.to}`;
+    document.getElementById('heroCountdown').textContent = `⏳ ${t.countdown || 9} Days to Go`;
+    document.getElementById('heroTitle').textContent = t.title || `${t.to} Royal Yatra`;
+    document.getElementById('heroSub').textContent = `${t.days} Days · ${Math.max(1, t.days - 1)} Night · Budget ₹${t.budget.toLocaleString('en-IN')}`;
+
+    const spent = state.expenses.reduce((s, e) => s + Number(e.amt || 0), 0);
+    const pct = Math.min(100, Math.round((spent / Math.max(1, t.budget)) * 100));
+    const fg = document.getElementById('heroRingFg');
+    fg.style.strokeDashoffset = String(169.6 - (169.6 * pct) / 100);
+    fg.classList.toggle('over', spent > t.budget);
+    document.getElementById('heroRingPct').textContent = `${pct}%`;
+
+    document.getElementById('modeSoloBtn').classList.toggle('active', isSolo);
+    document.getElementById('modeGroupBtn').classList.toggle('active', !isSolo);
+    const pax = isSolo ? 1 : state.members.length;
+    const rms = Math.ceil(pax / 2);
+    document.getElementById('modeBannerTitle').textContent = isSolo ? 'Solo Mode Active' : 'Group Mode Active';
+    document.getElementById('modeBannerSub').textContent = isSolo
+      ? '1 traveler · Private Owner Control'
+      : `${pax} travelers · ${rms} double room${rms > 1 ? 's' : ''} recommended`;
+  }
+
+  function renderTimeline() {
+    const acts = state.activities;
+    const done = acts.filter(a => a.done).length;
+    const pct = acts.length ? Math.round((done / acts.length) * 100) : 0;
+    document.getElementById('planProgressLabel').textContent = `${done}/${acts.length} Done (${pct}%)`;
+    document.getElementById('planProgressBar').style.width = `${pct}%`;
+
+    const byDay = {};
+    acts.forEach((a, idx) => {
+      if (!byDay[a.day]) byDay[a.day] = [];
+      byDay[a.day].push({ ...a, _idx: idx });
+    });
+
+    const days = Object.keys(byDay).sort((a, b) => Number(a) - Number(b));
+    document.getElementById('timelineWrap').innerHTML = days.map(day => `
+      <div class="card">
+        <div class="day-head">
+          <div style="font-family:var(--serif); font-size:15.5px; font-weight:700;">Day ${day}</div>
+          <span class="day-pill">${byDay[day].length} Stops</span>
+        </div>
+        ${byDay[day].map(a => `
+          <div class="act-card ${a.done ? 'done' : ''}">
+            <div class="act-top">
+              <span class="act-time">${a.time}</span>
+              <span class="act-cat">${a.cat}</span>
+            </div>
+            <div class="act-body">
+              <button class="check-btn ${a.done ? 'done' : ''}" onclick="toggleActDone(${a.id})">${a.done ? '✓' : ''}</button>
+              <div style="flex:1;">
+                <div class="act-title ${a.done ? 'done' : ''}">${a.title}</div>
+                <div class="act-loc">${a.loc || ''}</div>
+              </div>
+            </div>
+            <div class="act-footer">
+              <span class="act-cost">${a.cost > 0 ? '₹' + a.cost.toLocaleString('en-IN') : 'Free'}</span>
+              <div class="act-tools">
+                <button class="mini-btn" onclick="openActivityModal(${a.id})" title="Edit">✎</button>
+                <button class="mini-btn" onclick="moveAct(${a._idx}, -1)" title="Move Up">↑</button>
+                <button class="mini-btn" onclick="moveAct(${a._idx}, 1)" title="Move Down">↓</button>
+                <button class="mini-btn del" onclick="delAct(${a.id})" title="Delete">×</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  function openActivityModal(id) {
+    const a = id ? state.activities.find(x => x.id === id) : null;
+    document.getElementById('modalActTitle').textContent = a ? 'Edit Activity' : 'Add Activity';
+    document.getElementById('editActId').value = a ? a.id : '';
+    document.getElementById('actDay').value = a ? a.day : 1;
+    document.getElementById('actTime').value = a ? a.time : '04:00 PM';
+    document.getElementById('actTitle').value = a ? a.title : '';
+    document.getElementById('actLoc').value = a ? a.loc : '';
+    document.getElementById('actCat').value = a ? a.cat : 'Darshan';
+    document.getElementById('actCost').value = a ? a.cost : 200;
+    openModal('modalAct');
+  }
+  function saveActivity() {
+    const title = document.getElementById('actTitle').value.trim();
+    if (!title) { toast('Enter activity title'); return; }
+    const editId = document.getElementById('editActId').value;
+    const obj = {
+      day: parseInt(document.getElementById('actDay').value, 10) || 1,
+      time: document.getElementById('actTime').value.trim() || '10:00 AM',
+      title,
+      loc: document.getElementById('actLoc').value.trim(),
+      cat: document.getElementById('actCat').value,
+      cost: parseInt(document.getElementById('actCost').value, 10) || 0
+    };
+    if (editId) {
+      const idx = state.activities.findIndex(x => String(x.id) === String(editId));
+      if (idx > -1) state.activities[idx] = { ...state.activities[idx], ...obj };
+      toast('Activity updated');
+    } else {
+      state.activities.push({ id: Date.now(), ...obj, done: false });
+      toast('Activity added');
+    }
+    save(); closeModal('modalAct'); renderTimeline();
+  }
+  function toggleActDone(id) {
+    const a = state.activities.find(x => x.id === id);
+    if (a) a.done = !a.done;
+    save(); renderTimeline();
+  }
+  function moveAct(idx, dir) {
+    const n = idx + dir;
+    if (n < 0 || n >= state.activities.length) return;
+    const tmp = state.activities[idx];
+    state.activities[idx] = state.activities[n];
+    state.activities[n] = tmp;
+    save(); renderTimeline();
+  }
+  function delAct(id) {
+    state.activities = state.activities.filter(a => a.id !== id);
+    save(); renderTimeline(); toast('Activity removed');
+  }
+
+  async function generateAITrip() {
+    const from = document.getElementById('aiFrom').value.trim() || 'Rourkela';
+    const to = document.getElementById('aiTo').value.trim() || 'Puri';
+    const days = parseInt(document.getElementById('aiDays').value, 10) || 2;
+    const budget = parseInt(document.getElementById('aiBudget').value, 10) || 6000;
+    const btn = document.getElementById('aiGenBtn');
+    const old = btn.innerHTML;
+    btn.innerHTML = `<span class="spinner"></span> Generating...`;
+    btn.disabled = true;
+
+    const apiKey = "";
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    const prompt = `Create a ${days}-day realistic itinerary from ${from} to ${to} with budget ₹${budget}. Return ONLY a JSON array of 5-7 items with keys: day (number), time (string), title (string), loc (string), cat (Travel/Hotel/Darshan/Food/Beach), cost (number in INR).`;
+
+    try {
+      const res = await fetch(url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+      });
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!raw) throw new Error('fallback');
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || !parsed.length) throw new Error('fallback');
+      state.trip = { from, to, days, budget, countdown: 9, title: `${to} Royal Yatra` };
+      state.activities = parsed.map((x, i) => ({
+        id: Date.now() + i, day: Number(x.day) || 1, time: x.time || '10:00 AM',
+        title: x.title || 'Stop', loc: x.loc || to, cat: x.cat || 'Darshan', cost: Number(x.cost) || 0, done: false
+      }));
+      toast('Gemini AI Itinerary Ready!');
+    } catch (e) {
+      state.trip = { from, to, days, budget, countdown: 9, title: `${to} Royal Yatra` };
+      state.activities = [
+        { id: Date.now() + 1, day: 1, time: '07:00 AM', title: `Arrive in ${to}`, loc: `${to} Station`, cat: 'Travel', cost: 200, done: false },
+        { id: Date.now() + 2, day: 1, time: '09:00 AM', title: 'Hotel Check-In', loc: `Central ${to}`, cat: 'Hotel', cost: Math.round(budget * 0.35), done: false },
+        { id: Date.now() + 3, day: 1, time: '12:30 PM', title: 'Heritage & Local Lunch', loc: `${to} Heritage Zone`, cat: 'Food', cost: 600, done: false },
+        { id: Date.now() + 4, day: 2, time: '07:00 AM', title: 'Check-Out & Return', loc: `${to} → ${from}`, cat: 'Travel', cost: 400, done: false }
+      ];
+      toast('Smart Local Plan Generated');
+    } finally {
+      btn.innerHTML = old; btn.disabled = false;
+      save(); renderAll();
+    }
+  }
+
+  /* =====================================================================
+     STAY TAB
+  ===================================================================== */
+  function calcStay() {
+    const inT = document.getElementById('hcIn').value || '07:00';
+    const stdT = document.getElementById('hcStd').value || '09:00';
+    const outT = document.getElementById('hcOut').value || '07:00';
+    const rate = parseFloat(document.getElementById('hcRate').value) || 1000;
+    const guests = parseInt(document.getElementById('hcGuests').value, 10) || 1;
+    const gstPct = parseFloat(document.getElementById('hcGst').value) || 0;
+    const earlyPct = parseFloat(document.getElementById('hcEarly').value) || 0;
+
+    const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const inM = toMin(inT), stdM = toMin(stdT), outM = toMin(outT);
+    const totalHrs = (((24 * 60) - inM) + outM) / 60;
+    const rooms = Math.ceil(guests / 2);
+    const gapMin = stdM - inM;
+    const base = rooms * rate;
+    const earlyFee = gapMin > 0 ? Math.round(base * (earlyPct / 100)) : 0;
+    const gst = Math.round((base + earlyFee) * (gstPct / 100));
+    const grand = base + earlyFee + gst;
+
+    const b = document.getElementById('hcBanner');
+    if (gapMin > 0) {
+      b.className = 'callout warn';
+      b.innerHTML = `<div class="callout-title">Early Arrival Warning (${(gapMin / 60).toFixed(1).replace('.0', '')} hrs early)</div>
+                     <div class="callout-sub">Base ₹${base} + Early Fee ₹${earlyFee} + GST ₹${gst}. Call hotel first!</div>`;
+    } else {
+      b.className = 'callout ok';
+      b.innerHTML = `<div class="callout-title">Zero Early Fee ✓</div>
+                     <div class="callout-sub">Base ₹${base} + GST ₹${gst}. Matches standard check-in.</div>`;
+    }
+    document.getElementById('hcHours').textContent = `${totalHrs.toFixed(1).replace('.0', '')} hrs`;
+    document.getElementById('hcRooms').textContent = `${rooms} Room${rooms > 1 ? 's' : ''}`;
+    document.getElementById('hcGrand').textContent = `₹${grand.toLocaleString('en-IN')}`;
+    document.getElementById('hcPerPerson').textContent = `Per Person: ₹${Math.round(grand / guests).toLocaleString('en-IN')}`;
+  }
+
+  function calcFuel() {
+    const d = parseFloat(document.getElementById('fuDist').value) || 0;
+    const m = Math.max(1, parseFloat(document.getElementById('fuMil').value) || 1);
+    const p = parseFloat(document.getElementById('fuPrice').value) || 0;
+    const t = parseFloat(document.getElementById('fuToll').value) || 0;
+    const total = Math.round((d / m) * p + t);
+    const pax = Math.max(1, state.mode === 'solo' ? 1 : state.members.length);
+    document.getElementById('fuTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+    document.getElementById('fuShare').textContent = `₹${Math.round(total / pax).toLocaleString('en-IN')}`;
+    return total;
+  }
+
+  function addFuelToSplit() {
+    const total = calcFuel();
+    if (total <= 0) return;
+    state.expenses.unshift({
+      id: Date.now(), desc: 'Fuel & Toll Estimate', amt: total, cat: 'Travel',
+      paidBy: state.members[0] || 'Prakash', split: [...state.members]
+    });
+    save(); renderAll(); switchTab('split'); toast(`Added ₹${total} to Split`);
+  }
+
+  /* =====================================================================
+     SPLIT TAB
+  ===================================================================== */
+  function addMember() {
+    const n = document.getElementById('inpMember').value.trim();
+    if (!n || state.members.includes(n)) return;
+    state.members.push(n);
+    document.getElementById('inpMember').value = '';
+    save(); renderAll(); toast(`${n} added`);
+  }
+  function removeMember(n) {
+    if (state.members.length <= 1 || n.toLowerCase() === 'prakash') return;
+    state.members = state.members.filter(m => m !== n);
+    if (state.coEditor === n) state.coEditor = null;
+    save(); renderAll();
+  }
+  function setSplitType(t) {
+    state.splitType = t;
+    document.getElementById('spEqBtn').classList.toggle('active', t === 'equal');
+    document.getElementById('spCuBtn').classList.toggle('active', t === 'custom');
+    document.getElementById('spCustomBox').classList.toggle('hidden', t === 'equal');
+  }
+  function addExpense() {
+    const desc = document.getElementById('expDesc').value.trim();
+    const amt = parseFloat(document.getElementById('expAmt').value);
+    if (!desc || isNaN(amt) || amt <= 0) { toast('Enter description & amount'); return; }
+    const cat = document.getElementById('expCat').value;
+    const paidBy = document.getElementById('expPaid').value;
+    let split = [...state.members];
+    if (state.splitType === 'custom') {
+      split = Array.from(document.querySelectorAll('.sp-cb:checked')).map(c => c.value);
+      if (!split.length) { toast('Pick at least 1 person'); return; }
+    }
+    state.expenses.unshift({ id: Date.now(), desc, amt, cat, paidBy, split });
+    document.getElementById('expDesc').value = '';
+    document.getElementById('expAmt').value = '';
+    save(); renderAll(); toast(`Saved ₹${amt}`);
+  }
+  function delExpense(id) { state.expenses = state.expenses.filter(e => e.id !== id); save(); renderAll(); }
+  function clearExpenses() { state.expenses = []; save(); renderAll(); toast('Expenses cleared'); }
+
+  function renderSplit() {
+    document.getElementById('memberCount').textContent = `${state.members.length} Members`;
+    document.getElementById('memberChips').innerHTML = state.members.map((m, i) => `
+      <span class="chip">
+        <span class="avatar" style="background:${AVATAR_COLORS[i % AVATAR_COLORS.length]};">${m[0].toUpperCase()}</span>
+        ${m}
+        ${m.toLowerCase() !== 'prakash' ? `<button class="chip-x" onclick="removeMember('${m.replace(/'/g, "\\'")}')">×</button>` : ''}
+      </span>
+    `).join('');
+
+    const ps = document.getElementById('expPaid');
+    const prev = ps.value;
+    ps.innerHTML = state.members.map(m => `<option value="${m}">${m}</option>`).join('');
+    if (state.members.includes(prev)) ps.value = prev;
+
+    document.getElementById('spCustomBox').innerHTML = state.members.map(m =>
+      `<label class="cb-item"><input type="checkbox" class="sp-cb" value="${m}" checked/> ${m}</label>`
+    ).join('');
+
+    const total = state.expenses.reduce((s, e) => s + e.amt, 0);
+    document.getElementById('splitTotalSpend').textContent = `₹${total.toLocaleString('en-IN')}`;
+
+    const cats = ['Hotel', 'Food', 'Travel', 'Darshan/Entry', 'Shopping'];
+    document.getElementById('catBars').innerHTML = cats.map(c => {
+      const v = state.expenses.filter(e => e.cat === c).reduce((s, e) => s + e.amt, 0);
+      const p = total > 0 ? Math.round((v / total) * 100) : 0;
+      return `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:3px;">
+            <span>${c}</span><strong>₹${v} (${p}%)</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${CAT_COLORS[c]};"></div></div>
+        </div>`;
+    }).join('');
+
+    const paid = {}, share = {};
+    state.members.forEach(m => { paid[m] = 0; share[m] = 0; });
+    state.expenses.forEach(e => {
+      paid[e.paidBy] = (paid[e.paidBy] || 0) + e.amt;
+      const ppl = e.split && e.split.length ? e.split : state.members;
+      const each = e.amt / ppl.length;
+      ppl.forEach(p => { share[p] = (share[p] || 0) + each; });
+    });
+
+    const rows = state.members.map((m, i) => ({
+      name: m, color: AVATAR_COLORS[i % AVATAR_COLORS.length],
+      paid: Math.round(paid[m] || 0), share: Math.round(share[m] || 0),
+      net: Math.round((paid[m] || 0) - (share[m] || 0))
+    }));
+
+    document.getElementById('balSheet').innerHTML = rows.map(r => `
+      <div class="bal-row">
+        <div class="bal-left">
+          <span class="avatar" style="background:${r.color};">${r.name[0].toUpperCase()}</span>
+          <div><div class="bal-name">${r.name}</div><div class="bal-sub">Paid ₹${r.paid} · Share ₹${r.share}</div></div>
+        </div>
+        <span class="bal-pill ${r.net > 0 ? 'bal-pos' : r.net < 0 ? 'bal-neg' : 'bal-zero'}">
+          ${r.net > 0 ? '+₹' + r.net : r.net < 0 ? '-₹' + Math.abs(r.net) : 'Settled'}
+        </span>
+      </div>
+    `).join('');
+
+    const debtors = rows.filter(r => r.net < -1).map(r => ({ name: r.name, amt: Math.abs(r.net) }));
+    const creditors = rows.filter(r => r.net > 1).map(r => ({ name: r.name, amt: r.net }));
+    const txns = [];
+    let i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      const a = Math.min(debtors[i].amt, creditors[j].amt);
+      if (a > 0) txns.push({ from: debtors[i].name, to: creditors[j].name, amt: a });
+      debtors[i].amt -= a; creditors[j].amt -= a;
+      if (debtors[i].amt === 0) i++;
+      if (creditors[j].amt === 0) j++;
+    }
+    window.__lastTxns = txns;
+    window.__lastRows = rows;
+
+    document.getElementById('settleList').innerHTML = txns.length
+      ? txns.map(tx => `<div class="settle-row"><span>${tx.from} → ${tx.to}</span><span class="settle-amt">₹${tx.amt}</span></div>`).join('')
+      : `<div class="callout ok" style="margin-top:0;"><div class="callout-title">All Settled ✓</div><div class="callout-sub">Zero pending dues.</div></div>`;
+
+    document.getElementById('expHistory').innerHTML = state.expenses.length
+      ? state.expenses.map(e => `
+          <div class="exp-row">
+            <div style="display:flex; align-items:center; gap:9px;">
+              <span class="cat-dot" style="background:${CAT_COLORS[e.cat] || '#0D3B32'};"></span>
+              <div><div style="font-size:13px; font-weight:700;">${e.desc}</div><div class="muted">${e.cat} · Paid by ${e.paidBy}</div></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:var(--serif); font-weight:700;">₹${e.amt}</div>
+              <button class="chip-x" onclick="delExpense(${e.id})">Remove</button>
+            </div>
+          </div>
+        `).join('')
+      : `<div class="muted" style="text-align:center;">No expenses logged yet.</div>`;
+  }
+
+  function shareWhatsApp() {
+    let msg = `*YatraAI Settlement (Owner: Prakash)*\nTrip: ${state.trip.from} → ${state.trip.to}\n\n*Balances:*\n`;
+    (window.__lastRows || []).forEach(r => { msg += `• ${r.name}: Paid ₹${r.paid} | Share ₹${r.share} (${r.net >= 0 ? '+' : ''}₹${r.net})\n`; });
+    msg += `\n*Who Pays Whom:*\n`;
+    const tx = window.__lastTxns || [];
+    msg += tx.length ? tx.map(x => `→ ${x.from} pays ${x.to} ₹${x.amt}`).join('\n') : 'All settled!';
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+  function exportSplitJSON() {
+    copyText(JSON.stringify({ trip: state.trip, members: state.members, expenses: state.expenses }, null, 2));
+    toast('Split JSON copied');
+  }
+
+  /* =====================================================================
+     VAULT TAB
+  ===================================================================== */
+  function addVaultNote() {
+    const label = document.getElementById('vkLabel').value.trim();
+    const value = document.getElementById('vkValue').value.trim();
+    if (!label || !value) return;
+    state.vaultNotes.unshift({ id: Date.now(), label, value });
+    document.getElementById('vkLabel').value = '';
+    document.getElementById('vkValue').value = '';
+    save(false); renderVault(); toast('Saved to Vault');
+  }
+  function delVaultNote(id) { state.vaultNotes = state.vaultNotes.filter(v => v.id !== id); save(false); renderVault(); }
+
+  function addPackItem() {
+    const text = document.getElementById('inpPack').value.trim();
+    if (!text) return;
+    state.packing.push({ id: Date.now(), text, done: false });
+    document.getElementById('inpPack').value = '';
+    save(); renderVault();
+  }
+  function togglePack(id) {
+    const p = state.packing.find(x => x.id === id);
+    if (p) p.done = !p.done;
+    save(); renderVault();
+  }
+  function delPack(id) { state.packing = state.packing.filter(x => x.id !== id); save(); renderVault(); }
+
+  function copyLiveGPS() {
+    if (!navigator.geolocation) { toast('Geolocation unavailable'); return; }
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        copyText(`https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`);
+        toast('Live GPS link copied');
+      },
+      () => toast('Allow location permission first')
+    );
+  }
+
+  function saveTripSnapshot() {
+    const name = document.getElementById('inpSnapName').value.trim() || `${state.trip.from} → ${state.trip.to}`;
+    state.savedTrips.unshift({ id: Date.now(), name, date: new Date().toLocaleDateString('en-IN'), snapshot: JSON.parse(JSON.stringify(state)) });
+    document.getElementById('inpSnapName').value = '';
+    save(false); renderVault(); toast('Trip snapshot saved');
+  }
+  function loadSnapshot(id) {
+    const s = state.savedTrips.find(x => x.id === id);
+    if (!s) return;
+    const keepTrips = state.savedTrips;
+    state = Object.assign(JSON.parse(JSON.stringify(s.snapshot)), { savedTrips: keepTrips });
+    save(); renderAll(); switchTab('plan'); toast(`Loaded "${s.name}"`);
+  }
+
+  function renderVault() {
+    document.getElementById('pnrList').innerHTML = state.vaultNotes.map(v => `
+      <div class="bal-row">
+        <div><div class="bal-name">${v.label}</div><div class="bal-sub">${v.value}</div></div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-ghost btn-sm" onclick="copyText('${v.value.replace(/'/g, "\\'")}'); toast('Copied');">Copy</button>
+          <button class="chip-x" onclick="delVaultNote(${v.id})">×</button>
+        </div>
+      </div>
+    `).join('');
+
+    const done = state.packing.filter(p => p.done).length;
+    const pct = state.packing.length ? Math.round((done / state.packing.length) * 100) : 0;
+    document.getElementById('packPct').textContent = `${pct}% Packed`;
+    document.getElementById('packBar').style.width = `${pct}%`;
+    document.getElementById('packList').innerHTML = state.packing.map(p => `
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:9px; cursor:pointer; flex:1;" onclick="togglePack(${p.id})">
+          <div class="check-btn ${p.done ? 'done' : ''}" style="margin:0;">${p.done ? '✓' : ''}</div>
+          <span style="font-size:13px; ${p.done ? 'text-decoration:line-through; color:var(--text-dim);' : ''}">${p.text}</span>
+        </div>
+        <button class="chip-x" onclick="delPack(${p.id})">×</button>
+      </div>
+    `).join('');
+
+    document.getElementById('savedTripsList').innerHTML = state.savedTrips.length
+      ? state.savedTrips.map(s => `
+          <div class="bal-row">
+            <div><div class="bal-name">${s.name}</div><div class="bal-sub">Saved ${s.date}</div></div>
+            <button class="btn btn-primary btn-sm" onclick="loadSnapshot(${s.id})">Load</button>
+          </div>
+        `).join('')
+      : `<div class="muted" style="text-align:center;">No saved snapshots yet.</div>`;
+  }
+
+  function renderAll() {
+    document.documentElement.setAttribute('data-theme', state.theme || 'ivory');
+    renderHeaderAndHero();
+    renderTimeline();
+    calcStay();
+    calcFuel();
+    renderSplit();
+    renderAccess();
+    renderVault();
+  }
+
+  window.onload = function () { renderAll(); };
+</script>
+</body>
+</html>
+```
