@@ -1,0 +1,1444 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="ivory">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>YatraAI Group — Companion App | Trip by Owner: Prakash</title>
+<style>
+  /* =====================================================================
+     YATRA AI GROUP — ROYAL IVORY & EMERALD LUXURY DESIGN SYSTEM
+     Default: Royal Ivory (#FAF8F5) + Deep Emerald (#0F4C3A) + Brushed Gold (#C6A052)
+     Toggle:  Velvet Obsidian (#0B0D10) + Slate (#14181F) + Champagne Gold (#D4AF37)
+     100% Pure Embedded CSS • ZERO External CDNs
+  ===================================================================== */
+  :root, [data-theme="ivory"] {
+    --bg-outer: #EAE5DC;
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-soft: #F3EFE8;
+    --surface-glass: rgba(255, 255, 255, 0.88);
+    --border: #E7E1D6;
+    --border-strong: #D5CBB7;
+    --primary: #0F4C3A;
+    --primary-light: #186A52;
+    --primary-grad: linear-gradient(180deg, #17664F 0%, #0F4C3A 100%);
+    --primary-soft: rgba(15, 76, 58, 0.08);
+    --gold: #C6A052;
+    --gold-light: #DEC078;
+    --gold-grad: linear-gradient(180deg, #DEC078 0%, #C6A052 100%);
+    --gold-soft: rgba(198, 160, 82, 0.14);
+    --text: #1C1F24;
+    --text-muted: #5F646B;
+    --text-dim: #8D929A;
+    --emerald: #137A56;
+    --emerald-soft: rgba(19, 122, 86, 0.12);
+    --ruby: #B83232;
+    --ruby-soft: rgba(184, 50, 50, 0.10);
+    --amber: #A16207;
+    --amber-soft: rgba(198, 160, 82, 0.18);
+    --shadow-sm: 0 2px 8px rgba(15, 76, 58, 0.06);
+    --shadow-md: 0 10px 26px rgba(15, 76, 58, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 20px 50px rgba(15, 76, 58, 0.14);
+    --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    --serif: Georgia, 'Times New Roman', Times, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+  }
+
+  [data-theme="obsidian"] {
+    --bg-outer: #050608;
+    --bg: #0B0D10;
+    --surface: #14181F;
+    --surface-soft: #1B202A;
+    --surface-glass: rgba(20, 24, 31, 0.90);
+    --border: rgba(212, 175, 55, 0.16);
+    --border-strong: rgba(212, 175, 55, 0.36);
+    --primary: #D4AF37;
+    --primary-light: #E8C962;
+    --primary-grad: linear-gradient(180deg, #E8C962 0%, #B89225 100%);
+    --primary-soft: rgba(212, 175, 55, 0.12);
+    --gold: #D4AF37;
+    --gold-light: #ECD27A;
+    --gold-grad: linear-gradient(180deg, #ECD27A 0%, #B89225 100%);
+    --gold-soft: rgba(212, 175, 55, 0.15);
+    --text: #F5F2EB;
+    --text-muted: #A9ADB5;
+    --text-dim: #737882;
+    --emerald: #34D399;
+    --emerald-soft: rgba(52, 211, 153, 0.14);
+    --ruby: #F87171;
+    --ruby-soft: rgba(248, 113, 113, 0.14);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.14);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.72);
+    --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg-outer);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .app-shell {
+    max-width: 460px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: 104px;
+    box-shadow: var(--shadow-lg), 0 0 0 1px var(--border);
+    overflow-x: hidden;
+  }
+
+  /* =====================================================================
+     STICKY HEADER & IDENTITY / PERMISSION BANNER
+  ===================================================================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px 9px;
+  }
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-mark {
+    width: 36px; height: 36px;
+    border-radius: 11px;
+    background: var(--primary-grad);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm), var(--inner-hi);
+    flex-shrink: 0;
+  }
+  [data-theme="obsidian"] .brand-mark svg { stroke: #0B0D10; }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .brand-owner-sub {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.3px;
+  }
+  .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    width: 33px; height: 33px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s ease;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+
+  /* Live Permission Strip */
+  .perm-strip {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--amber-soft);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .perm-strip.unlocked {
+    background: linear-gradient(90deg, rgba(15, 76, 58, 0.14) 0%, rgba(198, 160, 82, 0.22) 100%);
+    border-color: var(--gold);
+    box-shadow: 0 0 14px rgba(198, 160, 82, 0.22);
+  }
+  .perm-pill-text {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: var(--amber);
+  }
+  .perm-strip.unlocked .perm-pill-text { color: var(--emerald); }
+  .perm-who {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--surface);
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  /* =====================================================================
+     CONTENT & TABS
+  ===================================================================== */
+  .main { padding: 13px 14px 16px; }
+  .tab-view { display: none; animation: viewIn 0.26s cubic-bezier(0.16, 1, 0.3, 1); }
+  .tab-view.active { display: block; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 15px 2px 8px; }
+  .sec-title { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--text); }
+  .sec-meta { font-size: 9.5px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: var(--gold); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-md);
+  }
+  .card-soft {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  /* =====================================================================
+     ARTISTIC HERO PAINTING CARD (PURI COASTAL SUNRISE SVG)
+  ===================================================================== */
+  .hero-art-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 13px;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    height: 214px;
+    background: #1C3D42;
+  }
+  .hero-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .wave-anim-1 { animation: waveDrift 7s ease-in-out infinite alternate; }
+  .wave-anim-2 { animation: waveDrift 5.2s ease-in-out infinite alternate-reverse; }
+  @keyframes waveDrift { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+  .bird-anim { animation: birdFloat 6s ease-in-out infinite; }
+  @keyframes birdFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(8px, -4px); } }
+
+  .hero-overlay {
+    position: relative; z-index: 2; height: 100%;
+    padding: 14px 15px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(9, 26, 23, 0.22) 0%, rgba(9, 26, 23, 0.08) 45%, rgba(9, 26, 23, 0.75) 100%);
+  }
+  .hero-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .route-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255, 255, 255, 0.90); color: #0F4C3A;
+    font-size: 11px; font-weight: 800; padding: 4.5px 11px;
+    border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  }
+  .countdown-pill {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
+    background: rgba(15, 76, 58, 0.82); color: #F5E6B8;
+    border: 1px solid rgba(222, 192, 120, 0.45);
+    font-size: 10px; font-weight: 700; padding: 3.5px 9px;
+    border-radius: 999px; backdrop-filter: blur(6px);
+  }
+  .ring-wrap {
+    width: 66px; height: 66px; position: relative;
+    background: rgba(13, 38, 33, 0.64); border-radius: 50%;
+    backdrop-filter: blur(6px); border: 1px solid rgba(222, 192, 120, 0.45);
+    flex-shrink: 0;
+  }
+  .ring-svg { width: 66px; height: 66px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 5; }
+  .ring-fg { fill: none; stroke: #DEC078; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+  .ring-fg.over { stroke: #F87171; }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-pct { font-family: var(--serif); font-size: 13.5px; font-weight: 700; color: #FFFFFF; line-height: 1; }
+  .ring-lbl { font-size: 8px; letter-spacing: 0.5px; text-transform: uppercase; color: #E8D59C; margin-top: 2px; }
+  .hero-bottom { color: #FFFFFF; }
+  .hero-title { font-family: var(--serif); font-size: 21px; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+  .hero-sub { font-size: 11.5px; color: rgba(255, 248, 228, 0.92); margin-top: 2px; }
+
+  /* =====================================================================
+     TACTILE BUTTONS, LOCKED STATES & FORMS
+  ===================================================================== */
+  .btn {
+    border: none; border-radius: 12px; font-family: var(--sans);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.2px;
+    padding: 10px 13px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: var(--shadow-sm), var(--inner-hi);
+    transition: transform 0.14s ease, opacity 0.2s; text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-block { width: 100%; }
+  .btn-sm { padding: 7px 10px; font-size: 11px; border-radius: 10px; }
+  .btn-primary { background: var(--primary-grad); color: #FFFFFF; }
+  [data-theme="obsidian"] .btn-primary { color: #0B0D10; }
+  .btn-gold { background: var(--gold-grad); color: #161209; }
+  .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
+  .btn-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(19, 122, 86, 0.28); box-shadow: none; }
+  .btn-ruby { background: var(--ruby-soft); color: var(--ruby); border: 1px solid rgba(184, 50, 50, 0.28); box-shadow: none; }
+
+  /* Visual Locked State for View-Only Buttons */
+  .btn-locked {
+    background: var(--surface-soft) !important;
+    color: var(--text-dim) !important;
+    border: 1px dashed var(--border-strong) !important;
+    box-shadow: none !important;
+    opacity: 0.78;
+  }
+  .mini-btn.locked {
+    opacity: 0.45;
+    border-style: dashed;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+
+  .field { margin-bottom: 9px; }
+  .field label {
+    display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.55px;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;
+  }
+  .input, .select, .textarea {
+    width: 100%; background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 11px; padding: 9px 11px; font-size: 13px; color: var(--text);
+    font-family: var(--sans); outline: none; transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .textarea { min-height: 76px; resize: vertical; font-size: 11.5px; }
+  .input:focus, .select:focus, .textarea:focus { background: var(--surface); border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .select option { background: var(--surface); color: var(--text); }
+
+  /* =====================================================================
+     TIMELINE & ACTIVITY CARDS
+  ===================================================================== */
+  .day-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .day-pill {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+    border: 1px solid rgba(198, 160, 82, 0.3);
+  }
+  .act-card {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 14px; padding: 11px 12px; margin-bottom: 9px;
+  }
+  .act-card:last-child { margin-bottom: 0; }
+  .act-card.done { opacity: 0.62; }
+  .act-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+  .act-time { font-size: 10.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 6px; }
+  .act-cat { font-size: 9.5px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--gold-soft); color: var(--gold); }
+  .act-body { display: flex; align-items: flex-start; gap: 10px; }
+  .check-btn {
+    width: 22px; height: 22px; margin-top: 2px; border-radius: 7px;
+    border: 1.8px solid var(--border-strong); background: var(--surface);
+    color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; font-size: 11px;
+  }
+  .check-btn.done { background: var(--emerald); border-color: var(--emerald); }
+  .check-btn.locked { opacity: 0.5; border-style: dashed; color: var(--text-dim); }
+  .act-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .act-title.done { text-decoration: line-through; color: var(--text-dim); }
+  .act-loc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .act-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border); }
+  .act-cost { font-family: var(--serif); font-size: 13px; font-weight: 700; color: var(--text); }
+  .act-tools { display: flex; gap: 5px; }
+  .mini-btn {
+    min-width: 26px; height: 26px; padding: 0 6px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+
+  /* Progress, Callouts, KPIs */
+  .bar-track { height: 7px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--primary-grad); transition: width 0.35s ease; }
+  .bar-fill.gold { background: var(--gold-grad); }
+
+  .callout { border-radius: 13px; padding: 11px 12px; border: 1px solid var(--border-strong); background: var(--gold-soft); margin-top: 10px; }
+  .callout.ok { background: var(--emerald-soft); border-color: rgba(19, 122, 86, 0.3); }
+  .callout.warn { background: var(--ruby-soft); border-color: rgba(184, 50, 50, 0.3); }
+  .callout-title { font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .callout-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+  .kpi { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px; text-align: center; }
+  .kpi-val { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--primary); }
+  .kpi-lbl { font-size: 9.5px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+  /* Members, Split & Vault */
+  .avatar {
+    width: 24px; height: 24px; border-radius: 50%; color: #FFFFFF;
+    font-family: var(--serif); font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .bal-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 10px; background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 7px;
+  }
+  .bal-row:last-child { margin-bottom: 0; }
+  .bal-left { display: flex; align-items: center; gap: 9px; }
+  .bal-name { font-size: 13px; font-weight: 700; }
+  .bal-sub { font-size: 10.5px; color: var(--text-muted); }
+  .bal-pill { font-family: var(--serif); font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .bal-pos { background: var(--emerald-soft); color: var(--emerald); }
+  .bal-neg { background: var(--ruby-soft); color: var(--ruby); }
+  .bal-zero { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .settle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 12px; background: var(--emerald-soft);
+    border: 1px solid rgba(19, 122, 86, 0.25); margin-bottom: 7px; font-size: 12.5px; font-weight: 700;
+  }
+  .settle-amt { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--emerald); }
+  .exp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .exp-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .hotel-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .hotel-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .hotel-name { font-size: 13px; font-weight: 700; }
+  .hotel-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .hotel-price { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--primary); text-align: right; }
+
+  .sos-tile {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--ruby-soft); border: 1px solid rgba(184, 50, 50, 0.3);
+    border-radius: 13px; padding: 11px 6px; color: var(--ruby);
+  }
+  .sos-num { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.1; }
+  .sos-lbl { font-size: 9.5px; color: var(--text); font-weight: 700; margin-top: 2px; }
+
+  /* Identity Selector & Demo Toggle */
+  .member-pick-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+  .member-pick {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 11px 6px 6px; border-radius: 999px;
+    border: 1.5px solid var(--border); background: var(--surface-soft);
+    font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .member-pick.active {
+    border-color: var(--primary); background: var(--primary-soft); color: var(--primary);
+  }
+  .switch-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-radius: 13px;
+    border: 1.5px dashed var(--gold); background: var(--gold-soft);
+  }
+  .toggle-sw {
+    width: 44px; height: 24px; border-radius: 999px;
+    background: var(--border-strong); position: relative; cursor: pointer;
+    transition: background 0.2s; flex-shrink: 0; border: none;
+  }
+  .toggle-sw.on { background: var(--emerald); }
+  .toggle-sw::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF;
+    transition: transform 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  }
+  .toggle-sw.on::after { transform: translateX(20px); }
+
+  /* =====================================================================
+     FLOATING GLASS 5-TAB BOTTOM NAVIGATION BAR
+  ===================================================================== */
+  .bottom-nav-wrap {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 22px); max-width: 434px; z-index: 50;
+  }
+  .bottom-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: var(--surface-glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 5px; box-shadow: var(--shadow-lg);
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; gap: 2.5px;
+    padding: 7px 2px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .nav-btn.active { background: var(--primary-grad); color: #FFFFFF; box-shadow: var(--shadow-sm), var(--inner-hi); }
+  [data-theme="obsidian"] .nav-btn.active { color: #0B0D10; }
+
+  /* Modal & Toast */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(9, 14, 12, 0.58);
+    backdrop-filter: blur(5px); z-index: 80;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 460px; background: var(--surface);
+    border-top: 1px solid var(--border-strong); border-radius: 24px 24px 0 0;
+    padding: 15px 18px 26px; box-shadow: 0 -14px 42px rgba(0,0,0,0.3);
+    animation: slideUp 0.22s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .handle { width: 40px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 12px; }
+  .sheet-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+
+  .toast {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-100px);
+    background: var(--primary); color: #FFFFFF; font-size: 11.5px; font-weight: 700;
+    padding: 9px 16px; border-radius: 999px; box-shadow: var(--shadow-lg);
+    z-index: 100; transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 90%; text-align: center;
+  }
+  [data-theme="obsidian"] .toast { color: #0B0D10; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .hidden { display: none !important; }
+  .muted { color: var(--text-muted); font-size: 11.5px; }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">Synced</div>
+
+<div class="app-shell">
+
+  <!-- STICKY HEADER + LIVE PERMISSION BANNER -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4.5 20.5L12 16.5L19.5 20.5L12 2Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">YatraAI Group</div>
+          <div class="brand-owner-sub">Trip by Owner: Prakash</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="icon-btn" onclick="toggleTheme()" title="Switch Ivory / Obsidian Theme" aria-label="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Permission Status Pill -->
+    <div id="permStrip" class="perm-strip" onclick="switchTab('sync')">
+      <span id="permStatusText" class="perm-pill-text">🔒 VIEW-ONLY (Locked by Prakash)</span>
+      <span id="permWhoPill" class="perm-who">Viewing as: Rohit</span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ============================================================
+         TAB 1: PLAN (HERO PAINTING + LOCKED/CO-EDITOR TIMELINE)
+    ============================================================ -->
+    <section id="view-plan" class="tab-view active">
+
+      <!-- Artistic Inline SVG Hero Painting: Puri Coastal Sunrise -->
+      <div class="hero-art-card">
+        <svg class="hero-svg" viewBox="0 0 460 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E4A52"/>
+              <stop offset="38%" stop-color="#D98A55"/>
+              <stop offset="72%" stop-color="#F6CE88"/>
+              <stop offset="100%" stop-color="#FBE8B8"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="50%" cy="56%" r="34%">
+              <stop offset="0%" stop-color="#FFF7D6" stop-opacity="1"/>
+              <stop offset="35%" stop-color="#F9C962" stop-opacity="0.85"/>
+              <stop offset="75%" stop-color="#E8934A" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#E8934A" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22686E"/>
+              <stop offset="55%" stop-color="#0F4C3A"/>
+              <stop offset="100%" stop-color="#07221D"/>
+            </linearGradient>
+          </defs>
+          <rect width="460" height="214" fill="url(#skyGrad)"/>
+          <circle cx="290" cy="112" r="94" fill="url(#sunGlow)"/>
+          <circle cx="290" cy="112" r="27" fill="#FFF2BE"/>
+          <g class="bird-anim" stroke="#3A281E" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.65">
+            <path d="M120 52 Q126 46 132 52 Q138 46 144 52"/>
+            <path d="M150 40 Q155 35 160 40 Q165 35 170 40"/>
+          </g>
+          <path d="M0 138 Q75 108 160 130 T340 124 T460 134 L460 156 L0 156 Z" fill="#8C5947" opacity="0.48"/>
+          <path d="M0 144 Q95 120 195 138 T390 130 L460 142 L460 162 L0 162 Z" fill="#3B473F" opacity="0.68"/>
+          <!-- Jagannath Temple Shikhara Silhouette -->
+          <g transform="translate(88, 68)" fill="#182B27">
+            <path d="M22 76 L26 24 Q33 6 40 24 L44 76 Z"/>
+            <ellipse cx="33" cy="13" rx="6" ry="3"/>
+            <path d="M33 2 L35 11 L31 11 Z"/>
+            <circle cx="33" cy="3" r="3" fill="none" stroke="#DEC078" stroke-width="1.2"/>
+            <path d="M33 3 L52 0 L46 7 L33 6 Z" fill="#D94A38"/>
+            <path d="M46 76 L50 46 L68 46 L72 76 Z"/>
+            <path d="M48 46 L59 34 L70 46 Z"/>
+            <rect x="16" y="72" width="62" height="10" rx="1"/>
+          </g>
+          <rect x="0" y="144" width="460" height="70" fill="url(#seaGrad)"/>
+          <g fill="#FDE4A0" opacity="0.42">
+            <rect x="262" y="149" width="56" height="3" rx="1.5"/>
+            <rect x="252" y="157" width="76" height="3" rx="1.5"/>
+            <rect x="268" y="166" width="44" height="2.5" rx="1.2"/>
+          </g>
+          <path class="wave-anim-1" d="M-20 162 Q40 152 100 162 T220 162 T340 162 T480 162 L480 214 L-20 214 Z" fill="#125046" opacity="0.65"/>
+          <path class="wave-anim-2" d="M-20 180 Q55 170 130 180 T280 180 T480 180 L480 214 L-20 214 Z" fill="#0B332C" opacity="0.82"/>
+          <!-- Swaying Palm Silhouette -->
+          <g fill="#0A1E1B">
+            <path d="M402 214 Q395 164 410 114 L417 115 Q404 164 412 214 Z"/>
+            <path d="M412 114 Q386 100 364 114 Q388 108 412 118 Z"/>
+            <path d="M412 114 Q390 84 368 84 Q392 94 412 114 Z"/>
+            <path d="M413 114 Q438 92 458 100 Q436 102 413 118 Z"/>
+            <path d="M413 114 Q432 78 454 74 Q432 88 413 114 Z"/>
+          </g>
+        </svg>
+
+        <div class="hero-overlay">
+          <div class="hero-top-row">
+            <div>
+              <div class="route-pill" id="heroRoutePill">Rourkela → Puri</div><br/>
+              <div class="countdown-pill" id="heroCountdown">⏳ 1 Jan '27 – 2 Jan '27</div>
+            </div>
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 66 66">
+                <circle class="ring-bg" cx="33" cy="33" r="27"/>
+                <circle id="heroRingFg" class="ring-fg" cx="33" cy="33" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"/>
+              </svg>
+              <div class="ring-center">
+                <div id="heroRingPct" class="ring-pct">0%</div>
+                <div class="ring-lbl">Budget</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <h1 class="hero-title" id="heroTitle">Puri Coastal Yatra</h1>
+            <div class="hero-sub" id="heroSub">2 Days · 1 Night · Budget ₹6,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan Action Row -->
+      <div class="card-soft" style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <div id="planRoleTitle" style="font-size:12px; font-weight:800; color:var(--primary);">View-Only Itinerary</div>
+          <div id="planRoleSub" class="muted">Code: YATRA-PURI-27 · Owner: Prakash</div>
+        </div>
+        <button id="btnAddAct" class="btn btn-gold btn-sm" onclick="handleAddActivityClick()">🔒 + Activity</button>
+      </div>
+
+      <!-- Timeline Progress -->
+      <div class="sec-head">
+        <h2 class="sec-title">Day-by-Day Itinerary</h2>
+        <span class="sec-meta" id="planProgressLabel">0% Done</span>
+      </div>
+      <div class="bar-track" style="margin-bottom:12px;"><div id="planProgressBar" class="bar-fill gold" style="width:0%;"></div></div>
+      <div id="timelineWrap"></div>
+
+    </section>
+
+    <!-- ============================================================
+         TAB 2: STAY (HOTEL 24-HR DETAILS & MAPS)
+    ============================================================ -->
+    <section id="view-stay" class="tab-view">
+
+      <div class="sec-head" style="margin-top:2px;">
+        <h2 class="sec-title">24-Hr Hotel Stay Summary</h2>
+        <span class="sec-meta">Group View</span>
+      </div>
+      <div class="card">
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="kpi"><div class="kpi-val">09:00 AM</div><div class="kpi-lbl">Check-In</div></div>
+          <div class="kpi"><div class="kpi-val">07:00 AM</div><div class="kpi-lbl">Next-Day Out</div></div>
+          <div class="kpi"><div class="kpi-val">2 Rooms</div><div class="kpi-lbl">4 Guests</div></div>
+        </div>
+        <div class="callout ok" style="margin-top:0;">
+          <div class="callout-title">Nilachal Bhakta Nivas (Grand Road)</div>
+          <div class="callout-sub">True 24-Hr room cycle · ₹1,000/room est. · Overnight stay included in 1-night tariff.</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Shortlisted Puri Stays</h2>
+        <span class="sec-meta">Reference</span>
+      </div>
+      <div class="card">
+        <div class="hotel-row">
+          <div><div class="hotel-name">Nilachal Bhakta Nivas</div><div class="hotel-meta">Grand Road · True 24-Hr Tariff</div></div>
+          <div><div class="hotel-price">₹600–₹1,140</div><div class="hotel-meta" style="color:var(--emerald); font-weight:700;">24-Hr Cycle ✓</div></div>
+        </div>
+        <div class="hotel-row">
+          <div><div class="hotel-name">Hotel Aavaas (Baliapanda)</div><div class="hotel-meta">9:00 AM In – 7:00 AM Out (22 hrs)</div></div>
+          <div><div class="hotel-price">₹1,027+</div><div class="hotel-meta" style="color:var(--ruby); font-weight:700;">2-hr Early Gap</div></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Quick Route Links</h2>
+        <span class="sec-meta">Google Maps</span>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Puri+Beach+Odisha">Puri Beach ↗</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jagannath+Temple+Puri">Jagannath Temple ↗</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Puri+Railway+Station">Puri Station ↗</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Konark+Sun+Temple">Konark Temple ↗</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         TAB 3: SPLIT (VIEW-ONLY OR CO-EDITOR ADD EXPENSE)
+    ============================================================ -->
+    <section id="view-split" class="tab-view">
+
+      <!-- Add Expense Trigger -->
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <div class="sec-title" style="font-size:15px;">Group Expense Ledger</div>
+          <div id="splitTotalSub" class="muted">Total Spend: ₹0</div>
+        </div>
+        <button id="btnAddExp" class="btn btn-primary btn-sm" onclick="handleAddExpenseClick()">🔒 + Expense</button>
+      </div>
+
+      <!-- Balance Sheet -->
+      <div class="sec-head">
+        <h2 class="sec-title">Net Balance Sheet</h2>
+        <span class="sec-meta">Live Split</span>
+      </div>
+      <div class="card" id="balSheet"></div>
+
+      <!-- Who Pays Whom -->
+      <div class="sec-head">
+        <h2 class="sec-title">Who Pays Whom</h2>
+        <span class="sec-meta">Settlements</span>
+      </div>
+      <div class="card">
+        <div id="settleList"></div>
+        <button class="btn btn-emerald btn-block" style="margin-top:10px;" onclick="shareWhatsApp()">Share Settlement on WhatsApp</button>
+      </div>
+
+      <!-- Expense History -->
+      <div class="sec-head">
+        <h2 class="sec-title">Expense History</h2>
+        <span class="sec-meta">Synced Ledger</span>
+      </div>
+      <div class="card" id="expHistory"></div>
+
+    </section>
+
+    <!-- ============================================================
+         TAB 4: VAULT (PACKING + SOS + PNR VAULT)
+    ============================================================ -->
+    <section id="view-vault" class="tab-view">
+
+      <div class="sec-head" style="margin-top:2px;">
+        <h2 class="sec-title">SOS Quick Dial</h2>
+        <span class="sec-meta">Always Unlocked</span>
+      </div>
+      <div class="card">
+        <div class="grid-3" style="margin-bottom:10px;">
+          <a class="sos-tile" href="tel:112"><div class="sos-num">112</div><div class="sos-lbl">Emergency</div></a>
+          <a class="sos-tile" href="tel:100"><div class="sos-num">100</div><div class="sos-lbl">Police</div></a>
+          <a class="sos-tile" href="tel:108"><div class="sos-num">108</div><div class="sos-lbl">Ambulance</div></a>
+        </div>
+        <button class="btn btn-ruby btn-block" onclick="copyLiveGPS()">Copy My Live GPS Location</button>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Trip Packing List</h2>
+        <span class="sec-meta" id="packPct">0% Packed</span>
+      </div>
+      <div class="card">
+        <div class="bar-track" style="margin-bottom:10px;"><div id="packBar" class="bar-fill gold" style="width:0%;"></div></div>
+        <div id="packList"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Booking & PNR Vault</h2>
+        <span class="sec-meta">Shared Info</span>
+      </div>
+      <div class="card" id="pnrList"></div>
+
+    </section>
+
+    <!-- ============================================================
+         TAB 5: SYNC & ACCESS (IDENTITY + CLOUD + OFFLINE + DEMO)
+    ============================================================ -->
+    <section id="view-sync" class="tab-view">
+
+      <!-- Who Are You? Member Switcher -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+          <div class="sec-title" style="font-size:15px;">Who are you?</div>
+          <span class="day-pill">Member Identity</span>
+        </div>
+        <p class="muted" style="margin-bottom:10px;">Select your name. If Owner Prakash selects you as the <strong>ONE Co-Editor</strong>, your edit tools unlock automatically.</p>
+        <div id="memberPicker" class="member-pick-grid"></div>
+      </div>
+
+      <!-- Preview Demo Toggle -->
+      <div class="card">
+        <div class="switch-row">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--text);">Demo: Simulate Prakash Unlocking Me as Co-Editor</div>
+            <div class="muted" style="font-size:10.5px;">Preview Demo Toggle — test Locked vs Co-Editor Unlocked mode right here.</div>
+          </div>
+          <button id="demoToggleBtn" class="toggle-sw" onclick="toggleDemoCoEditor()" aria-label="Toggle Demo Co-Editor"></button>
+        </div>
+      </div>
+
+      <!-- Cloud Sync via Trip Share Code -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+          <div class="sec-title" style="font-size:15px;">Live Cloud Sync</div>
+          <span id="cloudStatusBadge" class="day-pill">Local Mode</span>
+        </div>
+        <div class="field">
+          <label>Trip Share Code (from Prakash)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="inpShareCode" class="input" value="YATRA-PURI-27"/>
+            <button class="btn btn-primary" onclick="connectTripCode()">Connect</button>
+          </div>
+        </div>
+        <div id="coEditorExportBox" class="hidden" style="margin-top:10px;">
+          <button class="btn btn-gold btn-block" onclick="copyUpdatedSyncCode()">Copy Updated Sync Code (Send to Prakash)</button>
+        </div>
+      </div>
+
+      <!-- Paste Offline Sync Code -->
+      <div class="card">
+        <div class="sec-title" style="font-size:15px; margin-bottom:6px;">Paste Offline Sync Code</div>
+        <p class="muted" style="margin-bottom:9px;">No internet? Paste the <code>YATRA1:...</code> code exported from Prakash's Owner App to load the latest trip & permissions.</p>
+        <textarea id="inpOfflineCode" class="textarea" placeholder="Paste YATRA1:... or JSON sync code here"></textarea>
+        <button class="btn btn-ghost btn-block" style="margin-top:8px;" onclick="importOfflineSyncCode()">Load Offline Sync Code</button>
+      </div>
+
+      <!-- Locked Admin Notice -->
+      <div class="card-soft">
+        <div style="font-size:12px; font-weight:800; color:var(--text);">🔒 Owner-Only Controls Protected</div>
+        <div class="muted" style="margin-top:2px;">Changing who is Co-Editor or deleting the trip is permanently locked to <strong>Owner: Prakash</strong> in the Owner App.</div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FLOATING GLASS 5-TAB BOTTOM NAVIGATION BAR -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button id="nav-plan" class="nav-btn active" onclick="switchTab('plan')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Plan</span>
+      </button>
+      <button id="nav-stay" class="nav-btn" onclick="switchTab('stay')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v11M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="7" cy="11" r="2"/></svg>
+        <span>Stay</span>
+      </button>
+      <button id="nav-split" class="nav-btn" onclick="switchTab('split')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Split</span>
+      </button>
+      <button id="nav-vault" class="nav-btn" onclick="switchTab('vault')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Vault</span>
+      </button>
+      <button id="nav-sync" class="nav-btn" onclick="switchTab('sync')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Sync</span>
+      </button>
+    </nav>
+  </div>
+
+</div>
+
+<!-- CO-EDITOR MODAL: ADD ACTIVITY -->
+<div id="modalAddAct" class="modal-bg" onclick="if(event.target===this) closeModal('modalAddAct')">
+  <div class="modal-sheet">
+    <div class="handle"></div>
+    <div class="sheet-title">Add Activity (Co-Editor)</div>
+    <div class="grid-2">
+      <div class="field"><label>Day</label><select id="actDay" class="select"><option value="1">Day 1</option><option value="2">Day 2</option><option value="3">Day 3</option></select></div>
+      <div class="field"><label>Time</label><input id="actTime" class="input" value="04:00 PM"/></div>
+    </div>
+    <div class="field"><label>Title</label><input id="actTitle" class="input" placeholder="e.g. Puri Beach Walk"/></div>
+    <div class="field"><label>Location</label><input id="actLoc" class="input" placeholder="e.g. Golden Beach"/></div>
+    <div class="grid-2">
+      <div class="field"><label>Category</label><select id="actCat" class="select"><option>Darshan</option><option>Hotel</option><option>Travel</option><option>Food</option><option>Beach</option></select></div>
+      <div class="field"><label>Cost (₹)</label><input id="actCost" class="input" type="number" value="200"/></div>
+    </div>
+    <div class="action-row" style="margin-bottom:0;">
+      <button class="btn btn-ghost" onclick="closeModal('modalAddAct')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCoEditorActivity()">Save Activity</button>
+    </div>
+  </div>
+</div>
+
+<!-- CO-EDITOR MODAL: ADD EXPENSE -->
+<div id="modalAddExp" class="modal-bg" onclick="if(event.target===this) closeModal('modalAddExp')">
+  <div class="modal-sheet">
+    <div class="handle"></div>
+    <div class="sheet-title">Add Expense (Co-Editor)</div>
+    <div class="grid-2">
+      <div class="field"><label>Description</label><input id="expDesc" class="input" placeholder="Auto / Snacks"/></div>
+      <div class="field"><label>Amount (₹)</label><input id="expAmt" class="input" type="number" min="1" placeholder="400"/></div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Category</label>
+        <select id="expCat" class="select">
+          <option value="Food">Food</option><option value="Travel">Travel</option>
+          <option value="Hotel">Hotel</option><option value="Darshan/Entry">Darshan/Entry</option>
+          <option value="Shopping">Shopping</option>
+        </select>
+      </div>
+      <div class="field"><label>Paid By</label><select id="expPaid" class="select"></select></div>
+    </div>
+    <div class="action-row" style="margin-bottom:0;">
+      <button class="btn btn-ghost" onclick="closeModal('modalAddExp')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCoEditorExpense()">Save & Split</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE REAL-TIME SYNC MODULE (Graceful Fallback if Config Absent) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  let db = null;
+  let currentUser = null;
+  let unsub = null;
+  const appId = typeof __app_id !== 'undefined' ? __app_id : 'yatra-ai-default';
+
+  async function initCloud() {
+    try {
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+      const cfg = JSON.parse(__firebase_config);
+      const app = initializeApp(cfg);
+      const auth = getAuth(app);
+      db = getFirestore(app);
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+        currentUser = cred.user;
+      } else {
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+      }
+      window.__listenTrip(window.__getShareCode());
+    } catch (e) {
+      // Fallback to local/offline mode silently
+    }
+  }
+
+  window.__listenTrip = function(code) {
+    if (!db || !currentUser || !code) return;
+    if (unsub) unsub();
+    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'yatra_trips', code);
+    unsub = onSnapshot(ref, (snap) => {
+      const badge = document.getElementById('cloudStatusBadge');
+      if (badge) badge.textContent = 'Live Cloud Synced';
+      if (snap.exists()) {
+        window.__applySyncedData(snap.data(), 'Cloud');
+      }
+    }, (err) => {
+      const badge = document.getElementById('cloudStatusBadge');
+      if (badge) badge.textContent = 'Offline Mode';
+    });
+  };
+
+  window.__pushCoEditorUpdate = async function(code, payload, editorName) {
+    if (!db || !currentUser) return false;
+    try {
+      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'yatra_trips', code);
+      await setDoc(ref, {
+        ...payload,
+        lastEditedBy: editorName,
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  initCloud();
+</script>
+
+<script>
+  const LOCK_TOAST = '🔒 Locked by Owner: Prakash. Only the selected Co-Editor can edit.';
+  const AVATAR_COLORS = ['#0F4C3A', '#C6A052', '#1E4E79', '#8B3A3A', '#5B4B8A', '#2D6A4F'];
+  const CAT_COLORS = { Hotel: '#0F4C3A', Food: '#C6A052', Travel: '#1E4E79', 'Darshan/Entry': '#8B3A3A', Shopping: '#5B4B8A' };
+
+  // Preloaded default data matching App 1 (Owner: Prakash)
+  let state = {
+    theme: 'ivory',
+    currentUser: 'Rohit',
+    demoUnlock: false,
+    shareCode: 'YATRA-PURI-27',
+    coEditor: null, // null = All Locked
+    trip: {
+      from: 'Rourkela', to: 'Puri', days: 2, budget: 6000,
+      dateLabel: "1 Jan '27 – 2 Jan '27", title: 'Puri Coastal Yatra'
+    },
+    activities: [
+      { id: 1, day: 1, time: '07:00 AM', title: 'Arrive at Puri Station', loc: 'Puri Railway Station', cat: 'Travel', cost: 150, done: false },
+      { id: 2, day: 1, time: '09:00 AM', title: 'Hotel Check-In & Freshen Up', loc: 'Nilachal Bhakta Nivas, Grand Road', cat: 'Hotel', cost: 2000, done: false },
+      { id: 3, day: 1, time: '11:00 AM', title: 'Shree Jagannath Darshan', loc: 'Jagannath Temple & Ananda Bazar', cat: 'Darshan', cost: 500, done: false },
+      { id: 4, day: 1, time: '05:15 PM', title: 'Sunset at Golden Beach', loc: 'Blue Flag Beach, Puri', cat: 'Beach', cost: 0, done: false },
+      { id: 5, day: 2, time: '07:00 AM', title: 'Morning Check-Out', loc: 'Collect ID & Luggage', cat: 'Hotel', cost: 0, done: false },
+      { id: 6, day: 2, time: '09:30 AM', title: 'Khaja & Return Journey', loc: 'Puri Station to Rourkela', cat: 'Food', cost: 450, done: false }
+    ],
+    members: ['Prakash', 'Rohit', 'Aman', 'Priya'],
+    expenses: [
+      { id: 101, desc: 'Rooms (2 Double)', amt: 2000, cat: 'Hotel', paidBy: 'Prakash', split: ['Prakash', 'Rohit', 'Aman', 'Priya'] },
+      { id: 102, desc: 'Train Tickets', amt: 1280, cat: 'Travel', paidBy: 'Rohit', split: ['Prakash', 'Rohit', 'Aman', 'Priya'] },
+      { id: 103, desc: 'Mahaprasad & Tea', amt: 620, cat: 'Food', paidBy: 'Aman', split: ['Prakash', 'Rohit', 'Aman', 'Priya'] }
+    ],
+    packing: [
+      { id: 1, text: 'Aadhaar Card / Govt ID', done: true },
+      { id: 2, text: 'Train Ticket PDF', done: true },
+      { id: 3, text: 'Traditional Temple Wear', done: false },
+      { id: 4, text: 'Sunglasses & Sunscreen', done: false },
+      { id: 5, text: 'Power Bank & Charger', done: false }
+    ],
+    vaultNotes: [
+      { id: 1, label: 'Hotel Booking ID', value: 'NBN-PURI-2026-441' },
+      { id: 2, label: 'Owner Prakash Contact', value: '+91 98765 43210' }
+    ]
+  };
+
+  function isCoEditor() {
+    if (state.demoUnlock) return true;
+    return !!(state.coEditor && state.coEditor.toLowerCase() === state.currentUser.toLowerCase());
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function copyText(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'ivory' ? 'obsidian' : 'ivory';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    toast(state.theme === 'ivory' ? 'Royal Ivory Theme' : 'Velvet Obsidian Theme');
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* =====================================================================
+     SYNC & CO-EDITOR PERMISSIONS
+  ===================================================================== */
+  window.__getShareCode = () => state.shareCode;
+  window.__applySyncedData = function(data, source) {
+    if (!data) return;
+    if (data.trip) state.trip = { ...state.trip, ...data.trip };
+    if (Array.isArray(data.activities)) state.activities = data.activities;
+    if (Array.isArray(data.members) && data.members.length) state.members = data.members;
+    if (Array.isArray(data.expenses)) state.expenses = data.expenses;
+    if (Array.isArray(data.packing)) state.packing = data.packing;
+    if ('coEditor' in data) state.coEditor = data.coEditor;
+    renderAll();
+    if (source === 'Offline') toast('Loaded Offline Sync Code!');
+  };
+
+  function selectMember(name) {
+    state.currentUser = name;
+    renderAll();
+    toast(isCoEditor() ? `✨ Unlocked as Co-Editor (${name})` : `Viewing as ${name} (View-Only)`);
+  }
+
+  function toggleDemoCoEditor() {
+    state.demoUnlock = !state.demoUnlock;
+    renderAll();
+    toast(state.demoUnlock ? `✨ Demo: Prakash unlocked ${state.currentUser} as Co-Editor` : '🔒 Demo: Back to Locked (View-Only)');
+  }
+
+  function connectTripCode() {
+    const code = document.getElementById('inpShareCode').value.trim().toUpperCase();
+    if (!code) { toast('Enter a Trip Share Code'); return; }
+    state.shareCode = code;
+    if (typeof window.__listenTrip === 'function') window.__listenTrip(code);
+    renderAll();
+    toast(`Connected to ${code}`);
+  }
+
+  function importOfflineSyncCode() {
+    const raw = document.getElementById('inpOfflineCode').value.trim();
+    if (!raw) { toast('Paste a sync code first'); return; }
+    try {
+      let jsonStr = raw;
+      if (raw.startsWith('YATRA1:')) {
+        jsonStr = decodeURIComponent(escape(atob(raw.slice(7))));
+      }
+      const parsed = JSON.parse(jsonStr);
+      window.__applySyncedData(parsed, 'Offline');
+      document.getElementById('inpOfflineCode').value = '';
+      switchTab('plan');
+    } catch (e) {
+      toast('Invalid Sync Code format');
+    }
+  }
+
+  async function pushCoEditorChanges() {
+    if (!isCoEditor()) return;
+    if (typeof window.__pushCoEditorUpdate === 'function') {
+      await window.__pushCoEditorUpdate(state.shareCode, {
+        activities: state.activities,
+        expenses: state.expenses
+      }, state.currentUser);
+    }
+  }
+
+  function copyUpdatedSyncCode() {
+    const payload = {
+      shareCode: state.shareCode,
+      coEditor: state.coEditor,
+      trip: state.trip,
+      activities: state.activities,
+      members: state.members,
+      expenses: state.expenses,
+      packing: state.packing,
+      editedBy: state.currentUser
+    };
+    const encoded = 'YATRA1:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    copyText(encoded);
+    toast('Updated Sync Code copied! Send to Prakash');
+  }
+
+  /* =====================================================================
+     GUARDED CO-EDITOR ACTIONS (STRICT ENFORCEMENT)
+  ===================================================================== */
+  function handleAddActivityClick() {
+    if (!isCoEditor()) { toast(LOCK_TOAST); return; }
+    openModal('modalAddAct');
+  }
+  function saveCoEditorActivity() {
+    if (!isCoEditor()) { toast(LOCK_TOAST); return; }
+    const title = document.getElementById('actTitle').value.trim();
+    if (!title) { toast('Enter activity title'); return; }
+    state.activities.push({
+      id: Date.now(),
+      day: parseInt(document.getElementById('actDay').value, 10) || 1,
+      time: document.getElementById('actTime').value.trim() || '04:00 PM',
+      title,
+      loc: document.getElementById('actLoc').value.trim(),
+      cat: document.getElementById('actCat').value,
+      cost: parseInt(document.getElementById('actCost').value, 10) || 0,
+      done: false
+    });
+    document.getElementById('actTitle').value = '';
+    document.getElementById('actLoc').value = '';
+    closeModal('modalAddAct');
+    pushCoEditorChanges();
+    renderAll();
+    toast('Activity added by Co-Editor');
+  }
+  function toggleActDone(id) {
+    if (!isCoEditor()) { toast(LOCK_TOAST); return; }
+    const a = state.activities.find(x => x.id === id);
+    if (a) a.done = !a.done;
+    pushCoEditorChanges();
+    renderAll();
+  }
+  function moveAct(idx, dir) {
+    if (!isCoEditor()) { toast(LOCK_TOAST); return; }
+    const n = idx + dir;
+    if (n < 0 || n >= state.activities.length) return;
+    const tmp = state.activities[idx];
+    state.activities[idx] = state.activities[n];
+    state.activities[n] = tmp;
+    pushCoEditorChanges();
+    renderAll();
+  }
+  function delAct(id) {
+    if (!isCoEditor()) { toast(LOCK_TOAST); return; }
+    state.activities = state.activities.filter(a => a.id !== id);
+    pushCoEditorChanges();
+    renderAll();
+    toast('Activity deleted');
+  }
+
+  function handleAddExpenseClick() {
+    if (!isCoEditor()) { toast(LOCK_TOAST); return; }
+    document.getElementById('expPaid').innerHTML = state.members.map(m => `<option value="${m}">${m}</option>`).join('');
+    document.getElementById('expPaid').value = state.currentUser;
+    openModal('modalAddExp');
+  }
+  function saveCoEditorExpense() {
+    if (!isCoEditor()) { toast(LOCK_TOAST); return; }
+    const desc = document.getElementById('expDesc').value.trim();
+    const amt = parseFloat(document.getElementById('expAmt').value);
+    if (!desc || isNaN(amt) || amt <= 0) { toast('Enter description & amount'); return; }
+    state.expenses.unshift({
+      id: Date.now(), desc, amt,
+      cat: document.getElementById('expCat').value,
+      paidBy: document.getElementById('expPaid').value,
+      split: [...state.members]
+    });
+    document.getElementById('expDesc').value = '';
+    document.getElementById('expAmt').value = '';
+    closeModal('modalAddExp');
+    pushCoEditorChanges();
+    renderAll();
+    toast(`Added ₹${amt} to Split`);
+  }
+
+  /* =====================================================================
+     RENDERERS
+  ===================================================================== */
+  function renderPermissionUI() {
+    const unlocked = isCoEditor();
+    const strip = document.getElementById('permStrip');
+    strip.classList.toggle('unlocked', unlocked);
+    document.getElementById('permStatusText').textContent = unlocked
+      ? '✨ CO-EDITOR UNLOCKED'
+      : '🔒 VIEW-ONLY (Locked by Prakash)';
+    document.getElementById('permWhoPill').textContent = `You: ${state.currentUser}`;
+
+    document.getElementById('planRoleTitle').textContent = unlocked ? 'Co-Editor Mode Active' : 'View-Only Itinerary';
+    document.getElementById('planRoleSub').textContent = `Code: ${state.shareCode} · Owner: Prakash`;
+
+    const btnAct = document.getElementById('btnAddAct');
+    btnAct.classList.toggle('btn-locked', !unlocked);
+    btnAct.textContent = unlocked ? '+ Activity' : '🔒 + Activity';
+
+    const btnExp = document.getElementById('btnAddExp');
+    btnExp.classList.toggle('btn-locked', !unlocked);
+    btnExp.textContent = unlocked ? '+ Expense' : '🔒 + Expense';
+
+    document.getElementById('demoToggleBtn').classList.toggle('on', state.demoUnlock);
+    document.getElementById('coEditorExportBox').classList.toggle('hidden', !unlocked);
+  }
+
+  function renderHero() {
+    const t = state.trip;
+    document.getElementById('heroRoutePill').textContent = `${t.from} → ${t.to}`;
+    document.getElementById('heroCountdown').textContent = `⏳ ${t.dateLabel || "1 Jan '27 – 2 Jan '27"}`;
+    document.getElementById('heroTitle').textContent = t.title || `${t.to} Royal Yatra`;
+    document.getElementById('heroSub').textContent = `${t.days} Days · ${Math.max(1, t.days - 1)} Night · Budget ₹${t.budget.toLocaleString('en-IN')}`;
+
+    const spent = state.expenses.reduce((s, e) => s + Number(e.amt || 0), 0);
+    const pct = Math.min(100, Math.round((spent / Math.max(1, t.budget)) * 100));
+    const fg = document.getElementById('heroRingFg');
+    fg.style.strokeDashoffset = String(169.6 - (169.6 * pct) / 100);
+    fg.classList.toggle('over', spent > t.budget);
+    document.getElementById('heroRingPct').textContent = `${pct}%`;
+  }
+
+  function renderTimeline() {
+    const unlocked = isCoEditor();
+    const acts = state.activities;
+    const done = acts.filter(a => a.done).length;
+    const pct = acts.length ? Math.round((done / acts.length) * 100) : 0;
+    document.getElementById('planProgressLabel').textContent = `${done}/${acts.length} Done (${pct}%)`;
+    document.getElementById('planProgressBar').style.width = `${pct}%`;
+
+    const byDay = {};
+    acts.forEach((a, idx) => {
+      if (!byDay[a.day]) byDay[a.day] = [];
+      byDay[a.day].push({ ...a, _idx: idx });
+    });
+
+    const days = Object.keys(byDay).sort((a, b) => Number(a) - Number(b));
+    document.getElementById('timelineWrap').innerHTML = days.map(day => `
+      <div class="card">
+        <div class="day-head">
+          <div style="font-family:var(--serif); font-size:15.5px; font-weight:700;">Day ${day}</div>
+          <span class="day-pill">${byDay[day].length} Stops</span>
+        </div>
+        ${byDay[day].map(a => `
+          <div class="act-card ${a.done ? 'done' : ''}">
+            <div class="act-top">
+              <span class="act-time">${a.time}</span>
+              <span class="act-cat">${a.cat}</span>
+            </div>
+            <div class="act-body">
+              <button class="check-btn ${a.done ? 'done' : ''} ${!unlocked ? 'locked' : ''}" onclick="toggleActDone(${a.id})">${a.done ? '✓' : (!unlocked ? '🔒' : '')}</button>
+              <div style="flex:1;">
+                <div class="act-title ${a.done ? 'done' : ''}">${a.title}</div>
+                <div class="act-loc">${a.loc || ''}</div>
+              </div>
+            </div>
+            <div class="act-footer">
+              <span class="act-cost">${a.cost > 0 ? '₹' + a.cost.toLocaleString('en-IN') : 'Free'}</span>
+              <div class="act-tools">
+                <button class="mini-btn ${!unlocked ? 'locked' : ''}" onclick="moveAct(${a._idx}, -1)" title="Move Up">${unlocked ? '↑' : '🔒'}</button>
+                <button class="mini-btn ${!unlocked ? 'locked' : ''}" onclick="moveAct(${a._idx}, 1)" title="Move Down">${unlocked ? '↓' : '🔒'}</button>
+                <button class="mini-btn ${!unlocked ? 'locked' : ''}" onclick="delAct(${a.id})" title="Delete">${unlocked ? '×' : '🔒'}</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  function renderSplit() {
+    const total = state.expenses.reduce((s, e) => s + e.amt, 0);
+    document.getElementById('splitTotalSub').textContent = `Total Spend: ₹${total.toLocaleString('en-IN')}`;
+
+    const paid = {}, share = {};
+    state.members.forEach(m => { paid[m] = 0; share[m] = 0; });
+    state.expenses.forEach(e => {
+      paid[e.paidBy] = (paid[e.paidBy] || 0) + e.amt;
+      const ppl = e.split && e.split.length ? e.split : state.members;
+      const each = e.amt / ppl.length;
+      ppl.forEach(p => { share[p] = (share[p] || 0) + each; });
+    });
+
+    const rows = state.members.map((m, i) => ({
+      name: m, color: AVATAR_COLORS[i % AVATAR_COLORS.length],
+      paid: Math.round(paid[m] || 0), share: Math.round(share[m] || 0),
+      net: Math.round((paid[m] || 0) - (share[m] || 0))
+    }));
+
+    document.getElementById('balSheet').innerHTML = rows.map(r => `
+      <div class="bal-row">
+        <div class="bal-left">
+          <span class="avatar" style="background:${r.color};">${r.name[0].toUpperCase()}</span>
+          <div><div class="bal-name">${r.name}${r.name === state.currentUser ? ' (You)' : ''}</div><div class="bal-sub">Paid ₹${r.paid} · Share ₹${r.share}</div></div>
+        </div>
+        <span class="bal-pill ${r.net > 0 ? 'bal-pos' : r.net < 0 ? 'bal-neg' : 'bal-zero'}">
+          ${r.net > 0 ? '+₹' + r.net : r.net < 0 ? '-₹' + Math.abs(r.net) : 'Settled'}
+        </span>
+      </div>
+    `).join('');
+
+    const debtors = rows.filter(r => r.net < -1).map(r => ({ name: r.name, amt: Math.abs(r.net) }));
+    const creditors = rows.filter(r => r.net > 1).map(r => ({ name: r.name, amt: r.net }));
+    const txns = [];
+    let i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      const a = Math.min(debtors[i].amt, creditors[j].amt);
+      if (a > 0) txns.push({ from: debtors[i].name, to: creditors[j].name, amt: a });
+      debtors[i].amt -= a; creditors[j].amt -= a;
+      if (debtors[i].amt === 0) i++;
+      if (creditors[j].amt === 0) j++;
+    }
+    window.__lastTxns = txns;
+    window.__lastRows = rows;
+
+    document.getElementById('settleList').innerHTML = txns.length
+      ? txns.map(tx => `<div class="settle-row"><span>${tx.from} → ${tx.to}</span><span class="settle-amt">₹${tx.amt}</span></div>`).join('')
+      : `<div class="callout ok" style="margin-top:0;"><div class="callout-title">All Settled ✓</div><div class="callout-sub">Zero pending dues.</div></div>`;
+
+    document.getElementById('expHistory').innerHTML = state.expenses.length
+      ? state.expenses.map(e => `
+          <div class="exp-row">
+            <div style="display:flex; align-items:center; gap:9px;">
+              <span class="cat-dot" style="background:${CAT_COLORS[e.cat] || '#0F4C3A'};"></span>
+              <div><div style="font-size:13px; font-weight:700;">${e.desc}</div><div class="muted">${e.cat} · Paid by ${e.paidBy}</div></div>
+            </div>
+            <div style="font-family:var(--serif); font-weight:700;">₹${e.amt}</div>
+          </div>
+        `).join('')
+      : `<div class="muted" style="text-align:center;">No expenses logged yet.</div>`;
+  }
+
+  function shareWhatsApp() {
+    let msg = `*YatraAI Group Settlement (Owner: Prakash)*\nTrip: ${state.trip.from} → ${state.trip.to}\n\n*Who Pays Whom:*\n`;
+    const tx = window.__lastTxns || [];
+    msg += tx.length ? tx.map(x => `→ ${x.from} pays ${x.to} ₹${x.amt}`).join('\n') : 'All settled!';
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function renderVault() {
+    const done = state.packing.filter(p => p.done).length;
+    const pct = state.packing.length ? Math.round((done / state.packing.length) * 100) : 0;
+    document.getElementById('packPct').textContent = `${pct}% Packed`;
+    document.getElementById('packBar').style.width = `${pct}%`;
+    document.getElementById('packList').innerHTML = state.packing.map(p => `
+      <div style="display:flex; align-items:center; gap:9px; padding:7px 0; border-bottom:1px solid var(--border);">
+        <div class="check-btn ${p.done ? 'done' : 'locked'}" style="margin:0;">${p.done ? '✓' : '·'}</div>
+        <span style="font-size:13px; ${p.done ? 'text-decoration:line-through; color:var(--text-dim);' : ''}">${p.text}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('pnrList').innerHTML = state.vaultNotes.map(v => `
+      <div class="bal-row">
+        <div><div class="bal-name">${v.label}</div><div class="bal-sub">${v.value}</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="copyText('${v.value.replace(/'/g, "\\'")}'); toast('Copied');">Copy</button>
+      </div>
+    `).join('');
+  }
+
+  function renderSyncTab() {
+    const others = state.members.filter(m => m.toLowerCase() !== 'prakash');
+    document.getElementById('memberPicker').innerHTML = others.map((m, i) => `
+      <button class="member-pick ${state.currentUser === m ? 'active' : ''}" onclick="selectMember('${m.replace(/'/g, "\\'")}')">
+        <span class="avatar" style="background:${AVATAR_COLORS[(i + 1) % AVATAR_COLORS.length]};">${m[0].toUpperCase()}</span>
+        <span>${m}</span>
+      </button>
+    `).join('');
+  }
+
+  function copyLiveGPS() {
+    if (!navigator.geolocation) { toast('Geolocation unavailable'); return; }
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        copyText(`https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`);
+        toast('Live GPS link copied');
+      },
+      () => toast('Allow location permission first')
+    );
+  }
+
+  function renderAll() {
+    document.documentElement.setAttribute('data-theme', state.theme || 'ivory');
+    renderPermissionUI();
+    renderHero();
+    renderTimeline();
+    renderSplit();
+    renderVault();
+    renderSyncTab();
+  }
+
+  window.onload = function () { renderAll(); };
+</script>
+</body>
+</html>
+```
