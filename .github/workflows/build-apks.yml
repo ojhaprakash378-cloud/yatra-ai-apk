@@ -40,6 +40,7 @@ jobs:
           cp yatra_ai_owner.html build-owner/www/index.html
           cp icon.png build-owner/assets/icon-only.png
           cp icon.png build-owner/assets/icon-foreground.png
+          cp icon.png build-owner/assets/icon-background.png
           cp icon.png build-owner/assets/splash.png
           cd build-owner
           npm init -y
@@ -66,6 +67,7 @@ jobs:
           cp yatra_ai_group.html build-group/www/index.html
           cp icon.png build-group/assets/icon-only.png
           cp icon.png build-group/assets/icon-foreground.png
+          cp icon.png build-group/assets/icon-background.png
           cp icon.png build-group/assets/splash.png
           cd build-group
           npm init -y
