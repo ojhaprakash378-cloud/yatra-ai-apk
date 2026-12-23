@@ -8,38 +8,37 @@
 <style>
   /* =====================================================================
      YATRA AI GROUP — ROYAL IVORY & EMERALD LUXURY DESIGN SYSTEM
-     Default: Royal Ivory (#FAF8F5) + Deep Emerald (#0F4C3A) + Brushed Gold (#C6A052)
+     Default: Royal Ivory (#F7F4EE) + Deep Royal Emerald (#0D3B2E) + Champagne Gold (#C89B3C)
      Toggle:  Velvet Obsidian (#0B0D10) + Slate (#14181F) + Champagne Gold (#D4AF37)
      100% Pure Embedded CSS • ZERO External CDNs
   ===================================================================== */
   :root, [data-theme="ivory"] {
-    --bg-outer: #EAE5DC;
-    --bg: #FAF8F5;
+    --bg-outer: #E8E3D9;
+    --bg: #F7F4EE;
     --surface: #FFFFFF;
-    --surface-soft: #F3EFE8;
+    --surface-soft: #F2EEE6;
     --surface-glass: rgba(255, 255, 255, 0.88);
-    --border: #E7E1D6;
-    --border-strong: #D5CBB7;
-    --primary: #0F4C3A;
-    --primary-light: #186A52;
-    --primary-grad: linear-gradient(180deg, #17664F 0%, #0F4C3A 100%);
-    --primary-soft: rgba(15, 76, 58, 0.08);
-    --gold: #C6A052;
-    --gold-light: #DEC078;
-    --gold-grad: linear-gradient(180deg, #DEC078 0%, #C6A052 100%);
-    --gold-soft: rgba(198, 160, 82, 0.14);
-    --text: #1C1F24;
-    --text-muted: #5F646B;
-    --text-dim: #8D929A;
+    --border: rgba(196, 158, 64, 0.28);
+    --border-strong: rgba(196, 158, 64, 0.50);
+    --primary: #0D3B2E;
+    --primary-light: #155946;
+    --primary-grad: linear-gradient(180deg, #165B48 0%, #0D3B2E 100%);
+    --primary-soft: rgba(13, 59, 46, 0.08);
+    --gold: #C89B3C;
+    --gold-light: #DFBA66;
+    --gold-grad: linear-gradient(180deg, #DFBA66 0%, #C89B3C 100%);
+    --gold-soft: rgba(200, 155, 60, 0.14);
+    --text: #1B1E1D;
+    --text-muted: #5C6260;
+    --text-dim: #8A908D;
     --emerald: #137A56;
     --emerald-soft: rgba(19, 122, 86, 0.12);
     --ruby: #B83232;
     --ruby-soft: rgba(184, 50, 50, 0.10);
-    --amber: #A16207;
-    --amber-soft: rgba(198, 160, 82, 0.18);
-    --shadow-sm: 0 2px 8px rgba(15, 76, 58, 0.06);
-    --shadow-md: 0 10px 26px rgba(15, 76, 58, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
-    --shadow-lg: 0 20px 50px rgba(15, 76, 58, 0.14);
+    --slate-muted: #5B6470;
+    --shadow-sm: 0 2px 8px rgba(13, 59, 46, 0.06);
+    --shadow-md: 0 10px 26px rgba(13, 59, 46, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 20px 50px rgba(13, 59, 46, 0.14);
     --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.24);
     --serif: Georgia, 'Times New Roman', Times, serif;
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -54,8 +53,8 @@
     --surface: #14181F;
     --surface-soft: #1B202A;
     --surface-glass: rgba(20, 24, 31, 0.90);
-    --border: rgba(212, 175, 55, 0.16);
-    --border-strong: rgba(212, 175, 55, 0.36);
+    --border: rgba(212, 175, 55, 0.18);
+    --border-strong: rgba(212, 175, 55, 0.38);
     --primary: #D4AF37;
     --primary-light: #E8C962;
     --primary-grad: linear-gradient(180deg, #E8C962 0%, #B89225 100%);
@@ -71,8 +70,7 @@
     --emerald-soft: rgba(52, 211, 153, 0.14);
     --ruby: #F87171;
     --ruby-soft: rgba(248, 113, 113, 0.14);
-    --amber: #FBBF24;
-    --amber-soft: rgba(251, 191, 36, 0.14);
+    --slate-muted: #9CA3AF;
     --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
     --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
     --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.72);
@@ -103,7 +101,55 @@
   }
 
   /* =====================================================================
-     STICKY HEADER & IDENTITY / PERMISSION BANNER
+     MANDATORY JOIN TRIP ONBOARDING GATE (FULL-SCREEN LUXURY OVERLAY)
+  ===================================================================== */
+  .onboarding-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .onboarding-gate.hidden { display: none !important; }
+  .onboarding-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 26px 22px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+  .onboarding-emblem {
+    width: 60px; height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    background: var(--primary-grad);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-md), var(--inner-hi);
+  }
+  [data-theme="obsidian"] .onboarding-emblem svg { stroke: #0B0D10; }
+  .onboarding-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+  .onboarding-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .onboarding-form { text-align: left; }
+
+  /* =====================================================================
+     STICKY HEADER & LIVE PERMISSION BANNER
   ===================================================================== */
   .topbar {
     position: sticky;
@@ -158,30 +204,30 @@
   }
   .icon-btn:active { transform: scale(0.92); }
 
-  /* Live Permission Strip */
+  /* Live Permission Status Pill */
   .perm-strip {
     margin-top: 8px;
-    padding: 7px 10px;
+    padding: 7px 11px;
     border-radius: 11px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     border: 1px solid var(--border-strong);
-    background: var(--amber-soft);
+    background: var(--surface-soft);
     cursor: pointer;
     transition: all 0.25s ease;
   }
   .perm-strip.unlocked {
-    background: linear-gradient(90deg, rgba(15, 76, 58, 0.14) 0%, rgba(198, 160, 82, 0.22) 100%);
+    background: linear-gradient(90deg, rgba(13, 59, 46, 0.14) 0%, rgba(200, 155, 60, 0.24) 100%);
     border-color: var(--gold);
-    box-shadow: 0 0 14px rgba(198, 160, 82, 0.22);
+    box-shadow: 0 0 16px rgba(200, 155, 60, 0.26);
   }
   .perm-pill-text {
     font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 0.3px;
-    color: var(--amber);
+    letter-spacing: 0.25px;
+    color: var(--slate-muted);
   }
   .perm-strip.unlocked .perm-pill-text { color: var(--emerald); }
   .perm-who {
@@ -249,31 +295,31 @@
     position: relative; z-index: 2; height: 100%;
     padding: 14px 15px;
     display: flex; flex-direction: column; justify-content: space-between;
-    background: linear-gradient(180deg, rgba(9, 26, 23, 0.22) 0%, rgba(9, 26, 23, 0.08) 45%, rgba(9, 26, 23, 0.75) 100%);
+    background: linear-gradient(180deg, rgba(9, 26, 23, 0.22) 0%, rgba(9, 26, 23, 0.08) 45%, rgba(9, 26, 23, 0.76) 100%);
   }
   .hero-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .route-pill {
     display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(255, 255, 255, 0.90); color: #0F4C3A;
+    background: rgba(255, 255, 255, 0.92); color: #0D3B2E;
     font-size: 11px; font-weight: 800; padding: 4.5px 11px;
     border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.16);
   }
   .countdown-pill {
     display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
-    background: rgba(15, 76, 58, 0.82); color: #F5E6B8;
-    border: 1px solid rgba(222, 192, 120, 0.45);
+    background: rgba(13, 59, 46, 0.84); color: #F5E6B8;
+    border: 1px solid rgba(223, 186, 102, 0.45);
     font-size: 10px; font-weight: 700; padding: 3.5px 9px;
     border-radius: 999px; backdrop-filter: blur(6px);
   }
   .ring-wrap {
     width: 66px; height: 66px; position: relative;
     background: rgba(13, 38, 33, 0.64); border-radius: 50%;
-    backdrop-filter: blur(6px); border: 1px solid rgba(222, 192, 120, 0.45);
+    backdrop-filter: blur(6px); border: 1px solid rgba(223, 186, 102, 0.45);
     flex-shrink: 0;
   }
   .ring-svg { width: 66px; height: 66px; transform: rotate(-90deg); }
   .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 5; }
-  .ring-fg { fill: none; stroke: #DEC078; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+  .ring-fg { fill: none; stroke: #DFBA66; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
   .ring-fg.over { stroke: #F87171; }
   .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .ring-pct { font-family: var(--serif); font-size: 13.5px; font-weight: 700; color: #FFFFFF; line-height: 1; }
@@ -303,7 +349,6 @@
   .btn-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(19, 122, 86, 0.28); box-shadow: none; }
   .btn-ruby { background: var(--ruby-soft); color: var(--ruby); border: 1px solid rgba(184, 50, 50, 0.28); box-shadow: none; }
 
-  /* Visual Locked State for View-Only Buttons */
   .btn-locked {
     background: var(--surface-soft) !important;
     color: var(--text-dim) !important;
@@ -311,10 +356,7 @@
     box-shadow: none !important;
     opacity: 0.78;
   }
-  .mini-btn.locked {
-    opacity: 0.45;
-    border-style: dashed;
-  }
+  .mini-btn.locked { opacity: 0.45; border-style: dashed; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -327,7 +369,7 @@
   }
   .input, .select, .textarea {
     width: 100%; background: var(--surface-soft); border: 1px solid var(--border);
-    border-radius: 11px; padding: 9px 11px; font-size: 13px; color: var(--text);
+    border-radius: 11px; padding: 9.5px 11px; font-size: 13px; color: var(--text);
     font-family: var(--sans); outline: none; transition: border-color 0.16s, box-shadow 0.16s;
   }
   .textarea { min-height: 76px; resize: vertical; font-size: 11.5px; }
@@ -341,7 +383,7 @@
   .day-pill {
     font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
     padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
-    border: 1px solid rgba(198, 160, 82, 0.3);
+    border: 1px solid rgba(200, 155, 60, 0.3);
   }
   .act-card {
     background: var(--surface-soft); border: 1px solid var(--border);
@@ -360,7 +402,7 @@
     cursor: pointer; flex-shrink: 0; font-size: 11px;
   }
   .check-btn.done { background: var(--emerald); border-color: var(--emerald); }
-  .check-btn.locked { opacity: 0.5; border-style: dashed; color: var(--text-dim); }
+  .check-btn.locked { opacity: 0.52; border-style: dashed; color: var(--text-dim); }
   .act-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
   .act-title.done { text-decoration: line-through; color: var(--text-dim); }
   .act-loc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
@@ -388,7 +430,14 @@
   .kpi-val { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--primary); }
   .kpi-lbl { font-size: 9.5px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
 
-  /* Members, Split & Vault */
+  /* Chips, Avatars, Split & Vault */
+  .add-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--surface-soft); border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 4px 10px 4px 4px; font-size: 12px; font-weight: 700;
+  }
   .avatar {
     width: 24px; height: 24px; border-radius: 50%; color: #FFFFFF;
     font-family: var(--serif); font-size: 11px; font-weight: 700;
@@ -432,18 +481,7 @@
   .sos-num { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.1; }
   .sos-lbl { font-size: 9.5px; color: var(--text); font-weight: 700; margin-top: 2px; }
 
-  /* Identity Selector & Demo Toggle */
-  .member-pick-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-  .member-pick {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 6px 11px 6px 6px; border-radius: 999px;
-    border: 1.5px solid var(--border); background: var(--surface-soft);
-    font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer;
-    transition: all 0.16s ease;
-  }
-  .member-pick.active {
-    border-color: var(--primary); background: var(--primary-soft); color: var(--primary);
-  }
+  /* Demo Toggle Switch */
   .switch-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 11px 12px; border-radius: 13px;
@@ -502,11 +540,11 @@
   .sheet-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin-bottom: 12px; }
 
   .toast {
-    position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-100px);
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-110px);
     background: var(--primary); color: #FFFFFF; font-size: 11.5px; font-weight: 700;
     padding: 9px 16px; border-radius: 999px; box-shadow: var(--shadow-lg);
-    z-index: 100; transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
-    max-width: 90%; text-align: center;
+    z-index: 250; transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 92%; text-align: center;
   }
   [data-theme="obsidian"] .toast { color: #0B0D10; }
   .toast.show { transform: translateX(-50%) translateY(0); }
@@ -519,6 +557,35 @@
 
 <div id="toast" class="toast">Synced</div>
 
+<!-- =====================================================================
+     MANDATORY JOIN TRIP ONBOARDING GATE (CANNOT BE DISMISSED WITHOUT NAME)
+===================================================================== -->
+<div id="onboardingGate" class="onboarding-gate hidden">
+  <div class="onboarding-card">
+    <div class="onboarding-emblem" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F7F4EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L4.5 20.5L12 16.5L19.5 20.5L12 2Z"/>
+      </svg>
+    </div>
+    <h1 class="onboarding-title">Join Prakash's Trip</h1>
+    <p class="onboarding-sub">Enter your name to auto-register on Owner Prakash's live list so he can unlock Co-Editor access for you anytime.</p>
+
+    <div class="onboarding-form">
+      <div class="field">
+        <label>Your Name (Required)</label>
+        <input id="obName" class="input" placeholder="e.g. Rohit, Aman, Priya..." onkeydown="if(event.key==='Enter') completeOnboarding()"/>
+      </div>
+      <div class="field">
+        <label>Trip Share Code</label>
+        <input id="obCode" class="input" value="YATRA-PURI-27"/>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:6px; padding:12px;" onclick="completeOnboarding()">
+        Join Trip Now
+      </button>
+    </div>
+  </div>
+</div>
+
 <div class="app-shell">
 
   <!-- STICKY HEADER + LIVE PERMISSION BANNER -->
@@ -526,7 +593,7 @@
     <div class="topbar-row">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F7F4EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L4.5 20.5L12 16.5L19.5 20.5L12 2Z"/>
           </svg>
         </div>
@@ -548,18 +615,18 @@
     <!-- Live Permission Status Pill -->
     <div id="permStrip" class="perm-strip" onclick="switchTab('sync')">
       <span id="permStatusText" class="perm-pill-text">🔒 VIEW-ONLY (Locked by Prakash)</span>
-      <span id="permWhoPill" class="perm-who">Viewing as: Rohit</span>
+      <span id="permWhoPill" class="perm-who">You: Guest</span>
     </div>
   </header>
 
   <main class="main">
 
     <!-- ============================================================
-         TAB 1: PLAN (HERO PAINTING + LOCKED/CO-EDITOR TIMELINE)
+         TAB 1: PLAN (HERO PAINTING + DAY-BY-DAY TIMELINE)
     ============================================================ -->
     <section id="view-plan" class="tab-view active">
 
-      <!-- Artistic Inline SVG Hero Painting: Puri Coastal Sunrise -->
+      <!-- Custom Layered Inline SVG Hero Painting: Puri Coastal Sunrise -->
       <div class="hero-art-card">
         <svg class="hero-svg" viewBox="0 0 460 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -577,8 +644,8 @@
             </radialGradient>
             <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#22686E"/>
-              <stop offset="55%" stop-color="#0F4C3A"/>
-              <stop offset="100%" stop-color="#07221D"/>
+              <stop offset="55%" stop-color="#0D3B2E"/>
+              <stop offset="100%" stop-color="#07221A"/>
             </linearGradient>
           </defs>
           <rect width="460" height="214" fill="url(#skyGrad)"/>
@@ -595,7 +662,7 @@
             <path d="M22 76 L26 24 Q33 6 40 24 L44 76 Z"/>
             <ellipse cx="33" cy="13" rx="6" ry="3"/>
             <path d="M33 2 L35 11 L31 11 Z"/>
-            <circle cx="33" cy="3" r="3" fill="none" stroke="#DEC078" stroke-width="1.2"/>
+            <circle cx="33" cy="3" r="3" fill="none" stroke="#DFBA66" stroke-width="1.2"/>
             <path d="M33 3 L52 0 L46 7 L33 6 Z" fill="#D94A38"/>
             <path d="M46 76 L50 46 L68 46 L72 76 Z"/>
             <path d="M48 46 L59 34 L70 46 Z"/>
@@ -623,7 +690,7 @@
           <div class="hero-top-row">
             <div>
               <div class="route-pill" id="heroRoutePill">Rourkela → Puri</div><br/>
-              <div class="countdown-pill" id="heroCountdown">⏳ 1 Jan '27 – 2 Jan '27</div>
+              <div class="countdown-pill" id="heroCountdown">⏳ 9 Days to Go</div>
             </div>
             <div class="ring-wrap">
               <svg class="ring-svg" viewBox="0 0 66 66">
@@ -638,15 +705,15 @@
           </div>
           <div class="hero-bottom">
             <h1 class="hero-title" id="heroTitle">Puri Coastal Yatra</h1>
-            <div class="hero-sub" id="heroSub">2 Days · 1 Night · Budget ₹6,000</div>
+            <div class="hero-sub" id="heroSub">3 Days · Group Mode · Budget ₹6,000</div>
           </div>
         </div>
       </div>
 
-      <!-- Plan Action Row -->
+      <!-- Role & Mode Status Bar -->
       <div class="card-soft" style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div>
-          <div id="planRoleTitle" style="font-size:12px; font-weight:800; color:var(--primary);">View-Only Itinerary</div>
+          <div id="planRoleTitle" style="font-size:12px; font-weight:800; color:var(--primary);">Group Mode · View-Only</div>
           <div id="planRoleSub" class="muted">Code: YATRA-PURI-27 · Owner: Prakash</div>
         </div>
         <button id="btnAddAct" class="btn btn-gold btn-sm" onclick="handleAddActivityClick()">🔒 + Activity</button>
@@ -663,29 +730,49 @@
     </section>
 
     <!-- ============================================================
-         TAB 2: STAY (HOTEL 24-HR DETAILS & MAPS)
+         TAB 2: STAY (INTERACTIVE 24-HR HOTEL & FUEL CALCULATORS)
     ============================================================ -->
     <section id="view-stay" class="tab-view">
 
       <div class="sec-head" style="margin-top:2px;">
-        <h2 class="sec-title">24-Hr Hotel Stay Summary</h2>
-        <span class="sec-meta">Group View</span>
+        <h2 class="sec-title">24-Hr Hotel & Early Check-in</h2>
+        <span class="sec-meta">Calculator</span>
       </div>
       <div class="card">
-        <div class="grid-3" style="margin-bottom:10px;">
-          <div class="kpi"><div class="kpi-val">09:00 AM</div><div class="kpi-lbl">Check-In</div></div>
-          <div class="kpi"><div class="kpi-val">07:00 AM</div><div class="kpi-lbl">Next-Day Out</div></div>
-          <div class="kpi"><div class="kpi-val">2 Rooms</div><div class="kpi-lbl">4 Guests</div></div>
+        <div class="grid-2">
+          <div class="field"><label>Your Check-in</label><input id="hcIn" class="input" type="time" value="07:00" onchange="calcStay()"/></div>
+          <div class="field"><label>Hotel Std Check-in</label><input id="hcStd" class="input" type="time" value="09:00" onchange="calcStay()"/></div>
         </div>
-        <div class="callout ok" style="margin-top:0;">
-          <div class="callout-title">Nilachal Bhakta Nivas (Grand Road)</div>
-          <div class="callout-sub">True 24-Hr room cycle · ₹1,000/room est. · Overnight stay included in 1-night tariff.</div>
+        <div class="grid-2">
+          <div class="field"><label>Nights</label><input id="hcNights" class="input" type="number" min="1" max="14" value="1" oninput="calcStay()"/></div>
+          <div class="field"><label>Rate / Room (₹)</label><input id="hcRate" class="input" type="number" min="300" step="100" value="1000" oninput="calcStay()"/></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Guests</label><input id="hcGuests" class="input" type="number" min="1" max="20" value="4" oninput="calcStay()"/></div>
+          <div class="field">
+            <label>GST %</label>
+            <select id="hcGst" class="select" onchange="calcStay()">
+              <option value="0">0%</option><option value="5">5%</option><option value="12" selected>12%</option><option value="18">18%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Early Fee</label>
+            <select id="hcEarly" class="select" onchange="calcStay()">
+              <option value="0">Free</option><option value="25" selected>25% Fee</option><option value="50">50% Fee</option>
+            </select>
+          </div>
+        </div>
+        <div id="hcBanner" class="callout"></div>
+        <div class="grid-3" style="margin-top:10px;">
+          <div class="kpi"><div id="hcRooms" class="kpi-val">2 Rooms</div><div class="kpi-lbl">Rooms (2/rm)</div></div>
+          <div class="kpi"><div id="hcGrand" class="kpi-val">₹2,800</div><div class="kpi-lbl">Grand Total</div></div>
+          <div class="kpi"><div id="hcPerPerson" class="kpi-val">₹700</div><div class="kpi-lbl">Per Person</div></div>
         </div>
       </div>
 
       <div class="sec-head">
         <h2 class="sec-title">Shortlisted Puri Stays</h2>
-        <span class="sec-meta">Reference</span>
+        <span class="sec-meta">Verified Picks</span>
       </div>
       <div class="card">
         <div class="hotel-row">
@@ -695,6 +782,29 @@
         <div class="hotel-row">
           <div><div class="hotel-name">Hotel Aavaas (Baliapanda)</div><div class="hotel-meta">9:00 AM In – 7:00 AM Out (22 hrs)</div></div>
           <div><div class="hotel-price">₹1,027+</div><div class="hotel-meta" style="color:var(--ruby); font-weight:700;">2-hr Early Gap</div></div>
+        </div>
+        <div class="hotel-row">
+          <div><div class="hotel-name">Mahadev Ashram</div><div class="hotel-meta">300m from Jagannath Temple</div></div>
+          <div><div class="hotel-price">₹670+</div><div class="hotel-meta" style="color:var(--gold); font-weight:700;">Budget Stay</div></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Fuel & Transit Calculator</h2>
+        <span class="sec-meta">Road Trip</span>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field"><label>Distance (km)</label><input id="fuDist" class="input" type="number" value="508" oninput="calcFuel()"/></div>
+          <div class="field"><label>Mileage (km/L)</label><input id="fuMil" class="input" type="number" value="18" oninput="calcFuel()"/></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Fuel Price (₹/L)</label><input id="fuPrice" class="input" type="number" value="102" oninput="calcFuel()"/></div>
+          <div class="field"><label>Toll & Parking (₹)</label><input id="fuToll" class="input" type="number" value="450" oninput="calcFuel()"/></div>
+        </div>
+        <div class="grid-2">
+          <div class="kpi"><div id="fuTotal" class="kpi-val">₹3,329</div><div class="kpi-lbl">Total Travel</div></div>
+          <div class="kpi"><div id="fuShare" class="kpi-val">₹832</div><div class="kpi-lbl">Per Person</div></div>
         </div>
       </div>
 
@@ -714,9 +824,18 @@
     </section>
 
     <!-- ============================================================
-         TAB 3: SPLIT (VIEW-ONLY OR CO-EDITOR ADD EXPENSE)
+         TAB 3: SPLIT (LIVE LEDGER + CATEGORY BARS + SETTLEMENT)
     ============================================================ -->
     <section id="view-split" class="tab-view">
+
+      <!-- Members Chips -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+          <div class="sec-title" style="font-size:15px;">Trip Members</div>
+          <span id="memberCount" class="day-pill">4 Members</span>
+        </div>
+        <div id="memberChips" class="chips"></div>
+      </div>
 
       <!-- Add Expense Trigger -->
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
@@ -725,6 +844,15 @@
           <div id="splitTotalSub" class="muted">Total Spend: ₹0</div>
         </div>
         <button id="btnAddExp" class="btn btn-primary btn-sm" onclick="handleAddExpenseClick()">🔒 + Expense</button>
+      </div>
+
+      <!-- Category Horizontal Bar Chart -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+          <div class="sec-title" style="font-size:15px;">Category Breakdown</div>
+          <div id="splitTotalSpend" style="font-family:var(--serif); font-size:17px; font-weight:700; color:var(--primary);">₹0</div>
+        </div>
+        <div id="catBars"></div>
       </div>
 
       <!-- Balance Sheet -->
@@ -737,11 +865,11 @@
       <!-- Who Pays Whom -->
       <div class="sec-head">
         <h2 class="sec-title">Who Pays Whom</h2>
-        <span class="sec-meta">Settlements</span>
+        <span class="sec-meta">Min Transactions</span>
       </div>
       <div class="card">
         <div id="settleList"></div>
-        <button class="btn btn-emerald btn-block" style="margin-top:10px;" onclick="shareWhatsApp()">Share Settlement on WhatsApp</button>
+        <button class="btn btn-emerald btn-block" style="margin-top:10px;" onclick="shareWhatsApp()">1-Tap WhatsApp Settlement</button>
       </div>
 
       <!-- Expense History -->
@@ -759,7 +887,21 @@
     <section id="view-vault" class="tab-view">
 
       <div class="sec-head" style="margin-top:2px;">
-        <h2 class="sec-title">SOS Quick Dial</h2>
+        <h2 class="sec-title">Smart Packing Checklist</h2>
+        <span class="sec-meta" id="packPct">0% Packed</span>
+      </div>
+      <div class="card">
+        <div class="bar-track" style="margin-bottom:10px;"><div id="packBar" class="bar-fill gold" style="width:0%;"></div></div>
+        <div class="add-row">
+          <input id="inpPack" class="input" placeholder="Add shared packing item..." onkeydown="if(event.key==='Enter') handleAddPackItem()"/>
+          <button id="btnAddPack" class="btn btn-primary btn-sm" onclick="handleAddPackItem()">🔒 +</button>
+        </div>
+        <p class="muted" style="font-size:10.5px; margin-bottom:8px;">Personal check-offs are saved locally on your phone. Adding shared items requires Co-Editor access.</p>
+        <div id="packList"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Quick-Dial SOS Concierge</h2>
         <span class="sec-meta">Always Unlocked</span>
       </div>
       <div class="card">
@@ -772,78 +914,63 @@
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">Trip Packing List</h2>
-        <span class="sec-meta" id="packPct">0% Packed</span>
-      </div>
-      <div class="card">
-        <div class="bar-track" style="margin-bottom:10px;"><div id="packBar" class="bar-fill gold" style="width:0%;"></div></div>
-        <div id="packList"></div>
-      </div>
-
-      <div class="sec-head">
         <h2 class="sec-title">Booking & PNR Vault</h2>
-        <span class="sec-meta">Shared Info</span>
+        <span class="sec-meta">1-Tap Copy</span>
       </div>
       <div class="card" id="pnrList"></div>
 
     </section>
 
     <!-- ============================================================
-         TAB 5: SYNC & ACCESS (IDENTITY + CLOUD + OFFLINE + DEMO)
+         TAB 5: SYNC (PROFILE + DEMO TOGGLE + OFFLINE IMPORT)
     ============================================================ -->
     <section id="view-sync" class="tab-view">
 
-      <!-- Who Are You? Member Switcher -->
+      <!-- Your Profile Card -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
-          <div class="sec-title" style="font-size:15px;">Who are you?</div>
-          <span class="day-pill">Member Identity</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="sec-title" style="font-size:15px;">Your Profile & Sync</div>
+          <span id="cloudStatusBadge" class="day-pill">Offline Mode</span>
         </div>
-        <p class="muted" style="margin-bottom:10px;">Select your name. If Owner Prakash selects you as the <strong>ONE Co-Editor</strong>, your edit tools unlock automatically.</p>
-        <div id="memberPicker" class="member-pick-grid"></div>
+
+        <div class="bal-row" style="margin-bottom:10px;">
+          <div class="bal-left">
+            <span id="profAvatar" class="avatar" style="background:#0D3B2E; width:34px; height:34px; font-size:14px;">R</span>
+            <div>
+              <div id="profName" class="bal-name">Guest</div>
+              <div id="profMeta" class="bal-sub">ID: MEM-XXXXXX · Code: YATRA-PURI-27</div>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="openProfileModal()">Edit</button>
+        </div>
+
+        <div id="coEditorExportBox" class="hidden" style="margin-top:8px;">
+          <button class="btn btn-gold btn-block btn-sm" onclick="copyUpdatedSyncCode()">Copy Updated Sync Code (Send to Prakash)</button>
+        </div>
       </div>
 
       <!-- Preview Demo Toggle -->
       <div class="card">
         <div class="switch-row">
           <div>
-            <div style="font-size:12px; font-weight:800; color:var(--text);">Demo: Simulate Prakash Unlocking Me as Co-Editor</div>
-            <div class="muted" style="font-size:10.5px;">Preview Demo Toggle — test Locked vs Co-Editor Unlocked mode right here.</div>
+            <div style="font-size:12px; font-weight:800; color:var(--text);">Simulate Owner Unlocking Me as Co-Editor</div>
+            <div class="muted" style="font-size:10.5px;">Preview Demo Toggle — test Locked vs Co-Editor Unlocked modes instantly.</div>
           </div>
           <button id="demoToggleBtn" class="toggle-sw" onclick="toggleDemoCoEditor()" aria-label="Toggle Demo Co-Editor"></button>
         </div>
       </div>
 
-      <!-- Cloud Sync via Trip Share Code -->
+      <!-- Offline Sync Code Import -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
-          <div class="sec-title" style="font-size:15px;">Live Cloud Sync</div>
-          <span id="cloudStatusBadge" class="day-pill">Local Mode</span>
-        </div>
-        <div class="field">
-          <label>Trip Share Code (from Prakash)</label>
-          <div style="display:flex; gap:8px;">
-            <input id="inpShareCode" class="input" value="YATRA-PURI-27"/>
-            <button class="btn btn-primary" onclick="connectTripCode()">Connect</button>
-          </div>
-        </div>
-        <div id="coEditorExportBox" class="hidden" style="margin-top:10px;">
-          <button class="btn btn-gold btn-block" onclick="copyUpdatedSyncCode()">Copy Updated Sync Code (Send to Prakash)</button>
-        </div>
+        <div class="sec-title" style="font-size:15px; margin-bottom:6px;">Offline Sync Code Import</div>
+        <p class="muted" style="margin-bottom:9px;">Paste a <code>YATRA1:...</code> code exported from Owner Prakash's App to load the latest trip & lock state completely offline.</p>
+        <textarea id="inpOfflineCode" class="textarea" placeholder="Paste YATRA1:... sync code here"></textarea>
+        <button class="btn btn-primary btn-block" style="margin-top:8px;" onclick="importOfflineSyncCode()">Load Offline Sync Code</button>
       </div>
 
-      <!-- Paste Offline Sync Code -->
-      <div class="card">
-        <div class="sec-title" style="font-size:15px; margin-bottom:6px;">Paste Offline Sync Code</div>
-        <p class="muted" style="margin-bottom:9px;">No internet? Paste the <code>YATRA1:...</code> code exported from Prakash's Owner App to load the latest trip & permissions.</p>
-        <textarea id="inpOfflineCode" class="textarea" placeholder="Paste YATRA1:... or JSON sync code here"></textarea>
-        <button class="btn btn-ghost btn-block" style="margin-top:8px;" onclick="importOfflineSyncCode()">Load Offline Sync Code</button>
-      </div>
-
-      <!-- Locked Admin Notice -->
       <div class="card-soft">
         <div style="font-size:12px; font-weight:800; color:var(--text);">🔒 Owner-Only Controls Protected</div>
-        <div class="muted" style="margin-top:2px;">Changing who is Co-Editor or deleting the trip is permanently locked to <strong>Owner: Prakash</strong> in the Owner App.</div>
+        <div class="muted" style="margin-top:2px;">Only <strong>Owner: Prakash</strong> can assign or revoke Co-Editor permissions from the YatraAI Owner App.</div>
       </div>
 
     </section>
@@ -888,7 +1015,7 @@
       <div class="field"><label>Time</label><input id="actTime" class="input" value="04:00 PM"/></div>
     </div>
     <div class="field"><label>Title</label><input id="actTitle" class="input" placeholder="e.g. Puri Beach Walk"/></div>
-    <div class="field"><label>Location</label><input id="actLoc" class="input" placeholder="e.g. Golden Beach"/></div>
+    <div class="field"><label>Notes / Location</label><input id="actLoc" class="input" placeholder="e.g. Golden Beach, Baliapanda"/></div>
     <div class="grid-2">
       <div class="field"><label>Category</label><select id="actCat" class="select"><option>Darshan</option><option>Hotel</option><option>Travel</option><option>Food</option><option>Beach</option></select></div>
       <div class="field"><label>Cost (₹)</label><input id="actCost" class="input" type="number" value="200"/></div>
@@ -927,11 +1054,25 @@
   </div>
 </div>
 
-<!-- FIREBASE REAL-TIME SYNC MODULE (Graceful Fallback if Config Absent) -->
+<!-- UPDATE PROFILE / TRIP CODE MODAL -->
+<div id="modalProfile" class="modal-bg" onclick="if(event.target===this) closeModal('modalProfile')">
+  <div class="modal-sheet">
+    <div class="handle"></div>
+    <div class="sheet-title">Update Name / Trip Code</div>
+    <div class="field"><label>Your Name</label><input id="editProfName" class="input"/></div>
+    <div class="field"><label>Trip Share Code</label><input id="editProfCode" class="input"/></div>
+    <div class="action-row" style="margin-bottom:0;">
+      <button class="btn btn-ghost" onclick="closeModal('modalProfile')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProfileUpdate()">Save & Re-Register</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE REAL-TIME SYNC MODULE (Graceful Fallback to localStorage if Offline) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  import { getFirestore, doc, onSnapshot, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
   let db = null;
   let currentUser = null;
@@ -945,6 +1086,7 @@
       const app = initializeApp(cfg);
       const auth = getAuth(app);
       db = getFirestore(app);
+
       if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
         const cred = await signInWithCustomToken(auth, __initial_auth_token);
         currentUser = cred.user;
@@ -952,11 +1094,35 @@
         const cred = await signInAnonymously(auth);
         currentUser = cred.user;
       }
-      window.__listenTrip(window.__getShareCode());
+      if (!currentUser) return;
+
+      const prof = window.__getMyProfile ? window.__getMyProfile() : null;
+      if (prof && prof.tripCode) {
+        window.__listenTrip(prof.tripCode);
+        window.__registerMemberInCloud(prof);
+      }
     } catch (e) {
-      // Fallback to local/offline mode silently
+      // Graceful fallback to offline mode
     }
   }
+
+  window.__registerMemberInCloud = async function(prof) {
+    if (!db || !currentUser || !prof || !prof.id || !prof.name || !prof.tripCode) return false;
+    try {
+      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'yatra_trips', prof.tripCode);
+      await setDoc(ref, {
+        joinedMembers: arrayUnion({
+          id: prof.id,
+          name: prof.name,
+          joinedAt: prof.joinedAt
+        }),
+        members: arrayUnion(prof.name)
+      }, { merge: true });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
 
   window.__listenTrip = function(code) {
     if (!db || !currentUser || !code) return;
@@ -964,8 +1130,8 @@
     const ref = doc(db, 'artifacts', appId, 'public', 'data', 'yatra_trips', code);
     unsub = onSnapshot(ref, (snap) => {
       const badge = document.getElementById('cloudStatusBadge');
-      if (badge) badge.textContent = 'Live Cloud Synced';
-      if (snap.exists()) {
+      if (badge) badge.textContent = 'Live Cloud';
+      if (snap.exists() && typeof window.__applySyncedData === 'function') {
         window.__applySyncedData(snap.data(), 'Cloud');
       }
     }, (err) => {
@@ -974,15 +1140,18 @@
     });
   };
 
-  window.__pushCoEditorUpdate = async function(code, payload, editorName) {
-    if (!db || !currentUser) return false;
+  window.__pushCoEditorUpdate = async function(code, payload, auditEntry) {
+    if (!db || !currentUser || !code) return false;
     try {
       const ref = doc(db, 'artifacts', appId, 'public', 'data', 'yatra_trips', code);
-      await setDoc(ref, {
+      const dataToMerge = {
         ...payload,
-        lastEditedBy: editorName,
         updatedAt: new Date().toISOString()
-      }, { merge: true });
+      };
+      if (auditEntry) {
+        dataToMerge.auditLog = arrayUnion(auditEntry);
+      }
+      await setDoc(ref, dataToMerge, { merge: true });
       return true;
     } catch (e) {
       return false;
@@ -993,28 +1162,61 @@
 </script>
 
 <script>
-  const LOCK_TOAST = '🔒 Locked by Owner: Prakash. Only the selected Co-Editor can edit.';
-  const AVATAR_COLORS = ['#0F4C3A', '#C6A052', '#1E4E79', '#8B3A3A', '#5B4B8A', '#2D6A4F'];
-  const CAT_COLORS = { Hotel: '#0F4C3A', Food: '#C6A052', Travel: '#1E4E79', 'Darshan/Entry': '#8B3A3A', Shopping: '#5B4B8A' };
+  const PROFILE_KEY = 'yatra_ai_group_member_v1';
+  const LOCAL_PACK_KEY = 'yatra_ai_group_local_pack_v1';
+  const LOCK_TOAST = '🔒 Locked by Owner Prakash — Ask Prakash to select you as Co-Editor';
+  const AVATAR_COLORS = ['#0D3B2E', '#C89B3C', '#1E4E79', '#8B3A3A', '#5B4B8A', '#2D6A4F'];
+  const CAT_COLORS = { Hotel: '#0D3B2E', Food: '#C89B3C', Travel: '#1E4E79', 'Darshan/Entry': '#8B3A3A', Shopping: '#5B4B8A' };
 
-  // Preloaded default data matching App 1 (Owner: Prakash)
-  let state = {
+  let myProfile = loadProfile();
+  let localPackDone = loadLocalPack();
+
+  function loadProfile() {
+    try {
+      const raw = localStorage.getItem(PROFILE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && p.id && p.name) return p;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function saveProfile(p) {
+    myProfile = p;
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {}
+  }
+  function loadLocalPack() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_PACK_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function saveLocalPack() {
+    try { localStorage.setItem(LOCAL_PACK_KEY, JSON.stringify(localPackDone)); } catch (e) {}
+  }
+  function generateMemberId() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = 'MEM-';
+    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  // Pre-loaded Rourkela -> Puri sample trip (overridden live by Firestore or Offline Sync Code)
+  let tripData = {
     theme: 'ivory',
-    currentUser: 'Rohit',
-    demoUnlock: false,
+    demoCoEditor: false,
     shareCode: 'YATRA-PURI-27',
-    coEditor: null, // null = All Locked
+    mode: 'group',
+    coEditorId: null,
+    coEditorName: 'LOCKED',
     trip: {
-      from: 'Rourkela', to: 'Puri', days: 2, budget: 6000,
-      dateLabel: "1 Jan '27 – 2 Jan '27", title: 'Puri Coastal Yatra'
+      from: 'Rourkela', to: 'Puri', days: 3, budget: 6000, countdown: 9,
+      title: 'Puri Coastal Yatra'
     },
     activities: [
-      { id: 1, day: 1, time: '07:00 AM', title: 'Arrive at Puri Station', loc: 'Puri Railway Station', cat: 'Travel', cost: 150, done: false },
+      { id: 1, day: 1, time: '07:00 AM', title: 'Arrive at Puri Station', loc: 'Puri Railway Station · Auto to Grand Road', cat: 'Travel', cost: 150, done: false },
       { id: 2, day: 1, time: '09:00 AM', title: 'Hotel Check-In & Freshen Up', loc: 'Nilachal Bhakta Nivas, Grand Road', cat: 'Hotel', cost: 2000, done: false },
-      { id: 3, day: 1, time: '11:00 AM', title: 'Shree Jagannath Darshan', loc: 'Jagannath Temple & Ananda Bazar', cat: 'Darshan', cost: 500, done: false },
-      { id: 4, day: 1, time: '05:15 PM', title: 'Sunset at Golden Beach', loc: 'Blue Flag Beach, Puri', cat: 'Beach', cost: 0, done: false },
-      { id: 5, day: 2, time: '07:00 AM', title: 'Morning Check-Out', loc: 'Collect ID & Luggage', cat: 'Hotel', cost: 0, done: false },
-      { id: 6, day: 2, time: '09:30 AM', title: 'Khaja & Return Journey', loc: 'Puri Station to Rourkela', cat: 'Food', cost: 450, done: false }
+      { id: 3, day: 1, time: '11:00 AM', title: 'Shree Jagannath Darshan', loc: 'Jagannath Temple & Ananda Bazar Mahaprasad', cat: 'Darshan', cost: 500, done: false },
+      { id: 4, day: 2, time: '06:30 AM', title: 'Sunrise at Golden Beach', loc: 'Blue Flag Beach, Puri', cat: 'Beach', cost: 0, done: false },
+      { id: 5, day: 2, time: '10:30 AM', title: 'Konark Sun Temple Excursion', loc: 'Marine Drive · Chandrabhaga Beach', cat: 'Darshan', cost: 800, done: false },
+      { id: 6, day: 3, time: '07:00 AM', title: 'Morning Check-Out & Return', loc: 'Collect Khaja · Puri Station to Rourkela', cat: 'Food', cost: 450, done: false }
     ],
     members: ['Prakash', 'Rohit', 'Aman', 'Priya'],
     expenses: [
@@ -1023,11 +1225,11 @@
       { id: 103, desc: 'Mahaprasad & Tea', amt: 620, cat: 'Food', paidBy: 'Aman', split: ['Prakash', 'Rohit', 'Aman', 'Priya'] }
     ],
     packing: [
-      { id: 1, text: 'Aadhaar Card / Govt ID', done: true },
-      { id: 2, text: 'Train Ticket PDF', done: true },
-      { id: 3, text: 'Traditional Temple Wear', done: false },
-      { id: 4, text: 'Sunglasses & Sunscreen', done: false },
-      { id: 5, text: 'Power Bank & Charger', done: false }
+      { id: 1, text: 'Aadhaar Card / Govt ID' },
+      { id: 2, text: 'Train Ticket PDF' },
+      { id: 3, text: 'Traditional Temple Wear' },
+      { id: 4, text: 'Sunglasses & Sunscreen' },
+      { id: 5, text: 'Power Bank & Charger' }
     ],
     vaultNotes: [
       { id: 1, label: 'Hotel Booking ID', value: 'NBN-PURI-2026-441' },
@@ -1035,9 +1237,16 @@
     ]
   };
 
+  window.__getMyProfile = () => myProfile;
+
+  // Strict Permission Check
   function isCoEditor() {
-    if (state.demoUnlock) return true;
-    return !!(state.coEditor && state.coEditor.toLowerCase() === state.currentUser.toLowerCase());
+    if (tripData.demoCoEditor) return true;
+    if (!myProfile) return false;
+    if (tripData.coEditorId && tripData.coEditorId === myProfile.id) return true;
+    if (tripData.coEditorName && tripData.coEditorName !== 'LOCKED' &&
+        tripData.coEditorName.toLowerCase() === myProfile.name.toLowerCase()) return true;
+    return false;
   }
 
   function toast(msg) {
@@ -1045,7 +1254,7 @@
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(window.__t);
-    window.__t = setTimeout(() => t.classList.remove('show'), 2400);
+    window.__t = setTimeout(() => t.classList.remove('show'), 2500);
   }
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1056,9 +1265,9 @@
   }
 
   function toggleTheme() {
-    state.theme = state.theme === 'ivory' ? 'obsidian' : 'ivory';
-    document.documentElement.setAttribute('data-theme', state.theme);
-    toast(state.theme === 'ivory' ? 'Royal Ivory Theme' : 'Velvet Obsidian Theme');
+    tripData.theme = tripData.theme === 'ivory' ? 'obsidian' : 'ivory';
+    document.documentElement.setAttribute('data-theme', tripData.theme);
+    toast(tripData.theme === 'ivory' ? 'Royal Ivory Theme' : 'Velvet Obsidian Theme');
   }
 
   function switchTab(id) {
@@ -1070,40 +1279,81 @@
   }
 
   /* =====================================================================
-     SYNC & CO-EDITOR PERMISSIONS
+     MANDATORY ONBOARDING & AUTO-REGISTRATION
   ===================================================================== */
-  window.__getShareCode = () => state.shareCode;
+  function completeOnboarding() {
+    const name = document.getElementById('obName').value.trim();
+    const code = (document.getElementById('obCode').value.trim() || 'YATRA-PURI-27').toUpperCase();
+    if (!name) { toast('Please enter your name to join'); return; }
+
+    const prof = {
+      id: generateMemberId(),
+      name,
+      tripCode: code,
+      joinedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+    };
+    saveProfile(prof);
+    tripData.shareCode = code;
+    if (!tripData.members.includes(name)) tripData.members.push(name);
+
+    document.getElementById('onboardingGate').classList.add('hidden');
+    if (typeof window.__listenTrip === 'function') window.__listenTrip(code);
+    if (typeof window.__registerMemberInCloud === 'function') window.__registerMemberInCloud(prof);
+
+    renderAll();
+    toast(`Welcome ${name}! Registered as ${prof.id}`);
+  }
+
+  function openProfileModal() {
+    if (!myProfile) return;
+    document.getElementById('editProfName').value = myProfile.name;
+    document.getElementById('editProfCode').value = myProfile.tripCode;
+    openModal('modalProfile');
+  }
+
+  function saveProfileUpdate() {
+    const name = document.getElementById('editProfName').value.trim();
+    const code = (document.getElementById('editProfCode').value.trim() || 'YATRA-PURI-27').toUpperCase();
+    if (!name) { toast('Name cannot be empty'); return; }
+    const updated = {
+      id: myProfile ? myProfile.id : generateMemberId(),
+      name,
+      tripCode: code,
+      joinedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+    };
+    saveProfile(updated);
+    tripData.shareCode = code;
+    if (!tripData.members.includes(name)) tripData.members.push(name);
+    closeModal('modalProfile');
+    if (typeof window.__listenTrip === 'function') window.__listenTrip(code);
+    if (typeof window.__registerMemberInCloud === 'function') window.__registerMemberInCloud(updated);
+    renderAll();
+    toast('Profile updated & re-registered');
+  }
+
+  /* =====================================================================
+     SYNC & CO-EDITOR CLOUD UPDATES
+  ===================================================================== */
   window.__applySyncedData = function(data, source) {
     if (!data) return;
-    if (data.trip) state.trip = { ...state.trip, ...data.trip };
-    if (Array.isArray(data.activities)) state.activities = data.activities;
-    if (Array.isArray(data.members) && data.members.length) state.members = data.members;
-    if (Array.isArray(data.expenses)) state.expenses = data.expenses;
-    if (Array.isArray(data.packing)) state.packing = data.packing;
-    if ('coEditor' in data) state.coEditor = data.coEditor;
+    if (data.trip) tripData.trip = { ...tripData.trip, ...data.trip };
+    if (data.mode) tripData.mode = data.mode;
+    if (Array.isArray(data.activities)) tripData.activities = data.activities;
+    if (Array.isArray(data.members) && data.members.length) tripData.members = data.members;
+    if (Array.isArray(data.expenses)) tripData.expenses = data.expenses;
+    if (Array.isArray(data.packing)) tripData.packing = data.packing;
+    if ('coEditorId' in data) tripData.coEditorId = data.coEditorId;
+    if ('coEditorName' in data) tripData.coEditorName = data.coEditorName;
+    if ('coEditor' in data && !('coEditorName' in data)) tripData.coEditorName = data.coEditor || 'LOCKED';
+    if (myProfile && !tripData.members.includes(myProfile.name)) tripData.members.push(myProfile.name);
     renderAll();
     if (source === 'Offline') toast('Loaded Offline Sync Code!');
   };
 
-  function selectMember(name) {
-    state.currentUser = name;
-    renderAll();
-    toast(isCoEditor() ? `✨ Unlocked as Co-Editor (${name})` : `Viewing as ${name} (View-Only)`);
-  }
-
   function toggleDemoCoEditor() {
-    state.demoUnlock = !state.demoUnlock;
+    tripData.demoCoEditor = !tripData.demoCoEditor;
     renderAll();
-    toast(state.demoUnlock ? `✨ Demo: Prakash unlocked ${state.currentUser} as Co-Editor` : '🔒 Demo: Back to Locked (View-Only)');
-  }
-
-  function connectTripCode() {
-    const code = document.getElementById('inpShareCode').value.trim().toUpperCase();
-    if (!code) { toast('Enter a Trip Share Code'); return; }
-    state.shareCode = code;
-    if (typeof window.__listenTrip === 'function') window.__listenTrip(code);
-    renderAll();
-    toast(`Connected to ${code}`);
+    toast(tripData.demoCoEditor ? '✨ Demo: Co-Editor Unlocked!' : '🔒 Demo: Locked (View-Only)');
   }
 
   function importOfflineSyncCode() {
@@ -1123,26 +1373,30 @@
     }
   }
 
-  async function pushCoEditorChanges() {
-    if (!isCoEditor()) return;
+  async function pushCoEditorChanges(actionDesc) {
+    if (!isCoEditor() || !myProfile) return;
+    const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     if (typeof window.__pushCoEditorUpdate === 'function') {
-      await window.__pushCoEditorUpdate(state.shareCode, {
-        activities: state.activities,
-        expenses: state.expenses
-      }, state.currentUser);
+      await window.__pushCoEditorUpdate(myProfile.tripCode, {
+        activities: tripData.activities,
+        expenses: tripData.expenses,
+        packing: tripData.packing,
+        lastEditedBy: myProfile.name
+      }, { time: nowStr, text: `${myProfile.name} ${actionDesc}` });
     }
   }
 
   function copyUpdatedSyncCode() {
     const payload = {
-      shareCode: state.shareCode,
-      coEditor: state.coEditor,
-      trip: state.trip,
-      activities: state.activities,
-      members: state.members,
-      expenses: state.expenses,
-      packing: state.packing,
-      editedBy: state.currentUser
+      shareCode: tripData.shareCode,
+      coEditorId: tripData.coEditorId,
+      coEditorName: tripData.coEditorName,
+      trip: tripData.trip,
+      activities: tripData.activities,
+      members: tripData.members,
+      expenses: tripData.expenses,
+      packing: tripData.packing,
+      lastEditedBy: myProfile ? myProfile.name : 'Co-Editor'
     };
     const encoded = 'YATRA1:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     copyText(encoded);
@@ -1150,7 +1404,7 @@
   }
 
   /* =====================================================================
-     GUARDED CO-EDITOR ACTIONS (STRICT ENFORCEMENT)
+     GUARDED CO-EDITOR ACTIONS (STRICT LOCK ENFORCEMENT)
   ===================================================================== */
   function handleAddActivityClick() {
     if (!isCoEditor()) { toast(LOCK_TOAST); return; }
@@ -1160,7 +1414,7 @@
     if (!isCoEditor()) { toast(LOCK_TOAST); return; }
     const title = document.getElementById('actTitle').value.trim();
     if (!title) { toast('Enter activity title'); return; }
-    state.activities.push({
+    tripData.activities.push({
       id: Date.now(),
       day: parseInt(document.getElementById('actDay').value, 10) || 1,
       time: document.getElementById('actTime').value.trim() || '04:00 PM',
@@ -1173,39 +1427,41 @@
     document.getElementById('actTitle').value = '';
     document.getElementById('actLoc').value = '';
     closeModal('modalAddAct');
-    pushCoEditorChanges();
+    pushCoEditorChanges(`added activity "${title}".`);
     renderAll();
     toast('Activity added by Co-Editor');
   }
   function toggleActDone(id) {
     if (!isCoEditor()) { toast(LOCK_TOAST); return; }
-    const a = state.activities.find(x => x.id === id);
+    const a = tripData.activities.find(x => x.id === id);
     if (a) a.done = !a.done;
-    pushCoEditorChanges();
+    pushCoEditorChanges(`updated "${a ? a.title : 'activity'}".`);
     renderAll();
   }
   function moveAct(idx, dir) {
     if (!isCoEditor()) { toast(LOCK_TOAST); return; }
     const n = idx + dir;
-    if (n < 0 || n >= state.activities.length) return;
-    const tmp = state.activities[idx];
-    state.activities[idx] = state.activities[n];
-    state.activities[n] = tmp;
-    pushCoEditorChanges();
+    if (n < 0 || n >= tripData.activities.length) return;
+    const tmp = tripData.activities[idx];
+    tripData.activities[idx] = tripData.activities[n];
+    tripData.activities[n] = tmp;
+    pushCoEditorChanges('reordered itinerary.');
     renderAll();
   }
   function delAct(id) {
     if (!isCoEditor()) { toast(LOCK_TOAST); return; }
-    state.activities = state.activities.filter(a => a.id !== id);
-    pushCoEditorChanges();
+    tripData.activities = tripData.activities.filter(a => a.id !== id);
+    pushCoEditorChanges('deleted an activity.');
     renderAll();
     toast('Activity deleted');
   }
 
   function handleAddExpenseClick() {
     if (!isCoEditor()) { toast(LOCK_TOAST); return; }
-    document.getElementById('expPaid').innerHTML = state.members.map(m => `<option value="${m}">${m}</option>`).join('');
-    document.getElementById('expPaid').value = state.currentUser;
+    document.getElementById('expPaid').innerHTML = tripData.members.map(m => `<option value="${m}">${m}</option>`).join('');
+    if (myProfile && tripData.members.includes(myProfile.name)) {
+      document.getElementById('expPaid').value = myProfile.name;
+    }
     openModal('modalAddExp');
   }
   function saveCoEditorExpense() {
@@ -1213,18 +1469,80 @@
     const desc = document.getElementById('expDesc').value.trim();
     const amt = parseFloat(document.getElementById('expAmt').value);
     if (!desc || isNaN(amt) || amt <= 0) { toast('Enter description & amount'); return; }
-    state.expenses.unshift({
+    tripData.expenses.unshift({
       id: Date.now(), desc, amt,
       cat: document.getElementById('expCat').value,
       paidBy: document.getElementById('expPaid').value,
-      split: [...state.members]
+      split: [...tripData.members]
     });
     document.getElementById('expDesc').value = '';
     document.getElementById('expAmt').value = '';
     closeModal('modalAddExp');
-    pushCoEditorChanges();
+    pushCoEditorChanges(`added expense ₹${amt} (${desc}).`);
     renderAll();
     toast(`Added ₹${amt} to Split`);
+  }
+
+  function handleAddPackItem() {
+    if (!isCoEditor()) { toast(LOCK_TOAST); return; }
+    const text = document.getElementById('inpPack').value.trim();
+    if (!text) return;
+    tripData.packing.push({ id: Date.now(), text });
+    document.getElementById('inpPack').value = '';
+    pushCoEditorChanges(`added packing item "${text}".`);
+    renderVault();
+    toast('Shared packing item added');
+  }
+  function toggleLocalPack(id) {
+    localPackDone[id] = !localPackDone[id];
+    saveLocalPack();
+    renderVault();
+  }
+
+  /* =====================================================================
+     STAY TAB CALCULATORS
+  ===================================================================== */
+  function calcStay() {
+    const inT = document.getElementById('hcIn').value || '07:00';
+    const stdT = document.getElementById('hcStd').value || '09:00';
+    const nights = Math.max(1, parseInt(document.getElementById('hcNights').value, 10) || 1);
+    const rate = parseFloat(document.getElementById('hcRate').value) || 1000;
+    const guests = Math.max(1, parseInt(document.getElementById('hcGuests').value, 10) || 1);
+    const gstPct = parseFloat(document.getElementById('hcGst').value) || 0;
+    const earlyPct = parseFloat(document.getElementById('hcEarly').value) || 0;
+
+    const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const gapMin = toMin(stdT) - toMin(inT);
+    const rooms = Math.ceil(guests / 2);
+    const base = rooms * rate * nights;
+    const earlyFee = gapMin > 0 ? Math.round((rooms * rate) * (earlyPct / 100)) : 0;
+    const gst = Math.round((base + earlyFee) * (gstPct / 100));
+    const grand = base + earlyFee + gst;
+
+    const b = document.getElementById('hcBanner');
+    if (gapMin > 0) {
+      b.className = 'callout warn';
+      b.innerHTML = `<div class="callout-title">Early Arrival Warning (${(gapMin / 60).toFixed(1).replace('.0', '')} hrs early)</div>
+                     <div class="callout-sub">Base ₹${base} + Early Fee ₹${earlyFee} + GST ₹${gst}.</div>`;
+    } else {
+      b.className = 'callout ok';
+      b.innerHTML = `<div class="callout-title">Zero Early Fee ✓</div>
+                     <div class="callout-sub">Base ₹${base} + GST ₹${gst}. Matches standard check-in.</div>`;
+    }
+    document.getElementById('hcRooms').textContent = `${rooms} Room${rooms > 1 ? 's' : ''}`;
+    document.getElementById('hcGrand').textContent = `₹${grand.toLocaleString('en-IN')}`;
+    document.getElementById('hcPerPerson').textContent = `₹${Math.round(grand / guests).toLocaleString('en-IN')}`;
+  }
+
+  function calcFuel() {
+    const d = parseFloat(document.getElementById('fuDist').value) || 0;
+    const m = Math.max(1, parseFloat(document.getElementById('fuMil').value) || 1);
+    const p = parseFloat(document.getElementById('fuPrice').value) || 0;
+    const t = parseFloat(document.getElementById('fuToll').value) || 0;
+    const total = Math.round((d / m) * p + t);
+    const pax = Math.max(1, tripData.members.length);
+    document.getElementById('fuTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+    document.getElementById('fuShare').textContent = `₹${Math.round(total / pax).toLocaleString('en-IN')}`;
   }
 
   /* =====================================================================
@@ -1232,15 +1550,18 @@
   ===================================================================== */
   function renderPermissionUI() {
     const unlocked = isCoEditor();
+    const myName = myProfile ? myProfile.name : 'Guest';
     const strip = document.getElementById('permStrip');
     strip.classList.toggle('unlocked', unlocked);
     document.getElementById('permStatusText').textContent = unlocked
-      ? '✨ CO-EDITOR UNLOCKED'
+      ? '✨ CO-EDITOR UNLOCKED — You can edit!'
       : '🔒 VIEW-ONLY (Locked by Prakash)';
-    document.getElementById('permWhoPill').textContent = `You: ${state.currentUser}`;
+    document.getElementById('permWhoPill').textContent = `You: ${myName}`;
 
-    document.getElementById('planRoleTitle').textContent = unlocked ? 'Co-Editor Mode Active' : 'View-Only Itinerary';
-    document.getElementById('planRoleSub').textContent = `Code: ${state.shareCode} · Owner: Prakash`;
+    document.getElementById('planRoleTitle').textContent = unlocked
+      ? `${tripData.mode === 'solo' ? 'Solo' : 'Group'} Mode · Co-Editor Active`
+      : `${tripData.mode === 'solo' ? 'Solo' : 'Group'} Mode · View-Only`;
+    document.getElementById('planRoleSub').textContent = `Code: ${tripData.shareCode} · Owner: Prakash`;
 
     const btnAct = document.getElementById('btnAddAct');
     btnAct.classList.toggle('btn-locked', !unlocked);
@@ -1250,18 +1571,28 @@
     btnExp.classList.toggle('btn-locked', !unlocked);
     btnExp.textContent = unlocked ? '+ Expense' : '🔒 + Expense';
 
-    document.getElementById('demoToggleBtn').classList.toggle('on', state.demoUnlock);
+    const btnPack = document.getElementById('btnAddPack');
+    btnPack.classList.toggle('btn-locked', !unlocked);
+    btnPack.textContent = unlocked ? '+' : '🔒 +';
+
+    document.getElementById('demoToggleBtn').classList.toggle('on', tripData.demoCoEditor);
     document.getElementById('coEditorExportBox').classList.toggle('hidden', !unlocked);
+
+    if (myProfile) {
+      document.getElementById('profAvatar').textContent = myProfile.name[0].toUpperCase();
+      document.getElementById('profName').textContent = myProfile.name;
+      document.getElementById('profMeta').textContent = `ID: ${myProfile.id} · Code: ${myProfile.tripCode}`;
+    }
   }
 
   function renderHero() {
-    const t = state.trip;
+    const t = tripData.trip;
     document.getElementById('heroRoutePill').textContent = `${t.from} → ${t.to}`;
-    document.getElementById('heroCountdown').textContent = `⏳ ${t.dateLabel || "1 Jan '27 – 2 Jan '27"}`;
+    document.getElementById('heroCountdown').textContent = `⏳ ${t.countdown || 9} Days to Go`;
     document.getElementById('heroTitle').textContent = t.title || `${t.to} Royal Yatra`;
-    document.getElementById('heroSub').textContent = `${t.days} Days · ${Math.max(1, t.days - 1)} Night · Budget ₹${t.budget.toLocaleString('en-IN')}`;
+    document.getElementById('heroSub').textContent = `${t.days} Days · ${tripData.mode === 'solo' ? 'Solo' : 'Group'} Mode · Budget ₹${t.budget.toLocaleString('en-IN')}`;
 
-    const spent = state.expenses.reduce((s, e) => s + Number(e.amt || 0), 0);
+    const spent = tripData.expenses.reduce((s, e) => s + Number(e.amt || 0), 0);
     const pct = Math.min(100, Math.round((spent / Math.max(1, t.budget)) * 100));
     const fg = document.getElementById('heroRingFg');
     fg.style.strokeDashoffset = String(169.6 - (169.6 * pct) / 100);
@@ -1271,7 +1602,7 @@
 
   function renderTimeline() {
     const unlocked = isCoEditor();
-    const acts = state.activities;
+    const acts = tripData.activities;
     const done = acts.filter(a => a.done).length;
     const pct = acts.length ? Math.round((done / acts.length) * 100) : 0;
     document.getElementById('planProgressLabel').textContent = `${done}/${acts.length} Done (${pct}%)`;
@@ -1318,19 +1649,41 @@
   }
 
   function renderSplit() {
-    const total = state.expenses.reduce((s, e) => s + e.amt, 0);
+    document.getElementById('memberCount').textContent = `${tripData.members.length} Members`;
+    document.getElementById('memberChips').innerHTML = tripData.members.map((m, i) => `
+      <span class="chip">
+        <span class="avatar" style="background:${AVATAR_COLORS[i % AVATAR_COLORS.length]};">${m[0].toUpperCase()}</span>
+        ${m}${myProfile && m.toLowerCase() === myProfile.name.toLowerCase() ? ' (You)' : ''}
+      </span>
+    `).join('');
+
+    const total = tripData.expenses.reduce((s, e) => s + e.amt, 0);
     document.getElementById('splitTotalSub').textContent = `Total Spend: ₹${total.toLocaleString('en-IN')}`;
+    document.getElementById('splitTotalSpend').textContent = `₹${total.toLocaleString('en-IN')}`;
+
+    const cats = ['Hotel', 'Food', 'Travel', 'Darshan/Entry', 'Shopping'];
+    document.getElementById('catBars').innerHTML = cats.map(c => {
+      const v = tripData.expenses.filter(e => e.cat === c).reduce((s, e) => s + e.amt, 0);
+      const p = total > 0 ? Math.round((v / total) * 100) : 0;
+      return `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:3px;">
+            <span>${c}</span><strong>₹${v} (${p}%)</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${CAT_COLORS[c]};"></div></div>
+        </div>`;
+    }).join('');
 
     const paid = {}, share = {};
-    state.members.forEach(m => { paid[m] = 0; share[m] = 0; });
-    state.expenses.forEach(e => {
+    tripData.members.forEach(m => { paid[m] = 0; share[m] = 0; });
+    tripData.expenses.forEach(e => {
       paid[e.paidBy] = (paid[e.paidBy] || 0) + e.amt;
-      const ppl = e.split && e.split.length ? e.split : state.members;
+      const ppl = e.split && e.split.length ? e.split : tripData.members;
       const each = e.amt / ppl.length;
       ppl.forEach(p => { share[p] = (share[p] || 0) + each; });
     });
 
-    const rows = state.members.map((m, i) => ({
+    const rows = tripData.members.map((m, i) => ({
       name: m, color: AVATAR_COLORS[i % AVATAR_COLORS.length],
       paid: Math.round(paid[m] || 0), share: Math.round(share[m] || 0),
       net: Math.round((paid[m] || 0) - (share[m] || 0))
@@ -1340,7 +1693,7 @@
       <div class="bal-row">
         <div class="bal-left">
           <span class="avatar" style="background:${r.color};">${r.name[0].toUpperCase()}</span>
-          <div><div class="bal-name">${r.name}${r.name === state.currentUser ? ' (You)' : ''}</div><div class="bal-sub">Paid ₹${r.paid} · Share ₹${r.share}</div></div>
+          <div><div class="bal-name">${r.name}</div><div class="bal-sub">Paid ₹${r.paid} · Share ₹${r.share}</div></div>
         </div>
         <span class="bal-pill ${r.net > 0 ? 'bal-pos' : r.net < 0 ? 'bal-neg' : 'bal-zero'}">
           ${r.net > 0 ? '+₹' + r.net : r.net < 0 ? '-₹' + Math.abs(r.net) : 'Settled'}
@@ -1360,17 +1713,16 @@
       if (creditors[j].amt === 0) j++;
     }
     window.__lastTxns = txns;
-    window.__lastRows = rows;
 
     document.getElementById('settleList').innerHTML = txns.length
       ? txns.map(tx => `<div class="settle-row"><span>${tx.from} → ${tx.to}</span><span class="settle-amt">₹${tx.amt}</span></div>`).join('')
       : `<div class="callout ok" style="margin-top:0;"><div class="callout-title">All Settled ✓</div><div class="callout-sub">Zero pending dues.</div></div>`;
 
-    document.getElementById('expHistory').innerHTML = state.expenses.length
-      ? state.expenses.map(e => `
+    document.getElementById('expHistory').innerHTML = tripData.expenses.length
+      ? tripData.expenses.map(e => `
           <div class="exp-row">
             <div style="display:flex; align-items:center; gap:9px;">
-              <span class="cat-dot" style="background:${CAT_COLORS[e.cat] || '#0F4C3A'};"></span>
+              <span class="cat-dot" style="background:${CAT_COLORS[e.cat] || '#0D3B2E'};"></span>
               <div><div style="font-size:13px; font-weight:700;">${e.desc}</div><div class="muted">${e.cat} · Paid by ${e.paidBy}</div></div>
             </div>
             <div style="font-family:var(--serif); font-weight:700;">₹${e.amt}</div>
@@ -1380,39 +1732,33 @@
   }
 
   function shareWhatsApp() {
-    let msg = `*YatraAI Group Settlement (Owner: Prakash)*\nTrip: ${state.trip.from} → ${state.trip.to}\n\n*Who Pays Whom:*\n`;
+    let msg = `*YatraAI Group Settlement (Owner: Prakash)*\nTrip: ${tripData.trip.from} → ${tripData.trip.to}\n\n*Who Pays Whom:*\n`;
     const tx = window.__lastTxns || [];
     msg += tx.length ? tx.map(x => `→ ${x.from} pays ${x.to} ₹${x.amt}`).join('\n') : 'All settled!';
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
   function renderVault() {
-    const done = state.packing.filter(p => p.done).length;
-    const pct = state.packing.length ? Math.round((done / state.packing.length) * 100) : 0;
+    const doneCount = tripData.packing.filter(p => !!localPackDone[p.id]).length;
+    const pct = tripData.packing.length ? Math.round((doneCount / tripData.packing.length) * 100) : 0;
     document.getElementById('packPct').textContent = `${pct}% Packed`;
     document.getElementById('packBar').style.width = `${pct}%`;
-    document.getElementById('packList').innerHTML = state.packing.map(p => `
-      <div style="display:flex; align-items:center; gap:9px; padding:7px 0; border-bottom:1px solid var(--border);">
-        <div class="check-btn ${p.done ? 'done' : 'locked'}" style="margin:0;">${p.done ? '✓' : '·'}</div>
-        <span style="font-size:13px; ${p.done ? 'text-decoration:line-through; color:var(--text-dim);' : ''}">${p.text}</span>
-      </div>
-    `).join('');
 
-    document.getElementById('pnrList').innerHTML = state.vaultNotes.map(v => `
+    document.getElementById('packList').innerHTML = tripData.packing.map(p => {
+      const checked = !!localPackDone[p.id];
+      return `
+        <div style="display:flex; align-items:center; gap:9px; padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="toggleLocalPack(${p.id})">
+          <div class="check-btn ${checked ? 'done' : ''}" style="margin:0;">${checked ? '✓' : ''}</div>
+          <span style="font-size:13px; ${checked ? 'text-decoration:line-through; color:var(--text-dim);' : ''}">${p.text}</span>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('pnrList').innerHTML = tripData.vaultNotes.map(v => `
       <div class="bal-row">
         <div><div class="bal-name">${v.label}</div><div class="bal-sub">${v.value}</div></div>
         <button class="btn btn-ghost btn-sm" onclick="copyText('${v.value.replace(/'/g, "\\'")}'); toast('Copied');">Copy</button>
       </div>
-    `).join('');
-  }
-
-  function renderSyncTab() {
-    const others = state.members.filter(m => m.toLowerCase() !== 'prakash');
-    document.getElementById('memberPicker').innerHTML = others.map((m, i) => `
-      <button class="member-pick ${state.currentUser === m ? 'active' : ''}" onclick="selectMember('${m.replace(/'/g, "\\'")}')">
-        <span class="avatar" style="background:${AVATAR_COLORS[(i + 1) % AVATAR_COLORS.length]};">${m[0].toUpperCase()}</span>
-        <span>${m}</span>
-      </button>
     `).join('');
   }
 
@@ -1428,16 +1774,25 @@
   }
 
   function renderAll() {
-    document.documentElement.setAttribute('data-theme', state.theme || 'ivory');
+    document.documentElement.setAttribute('data-theme', tripData.theme || 'ivory');
     renderPermissionUI();
     renderHero();
     renderTimeline();
+    calcStay();
+    calcFuel();
     renderSplit();
     renderVault();
-    renderSyncTab();
   }
 
-  window.onload = function () { renderAll(); };
+  window.onload = function () {
+    if (!myProfile) {
+      document.getElementById('onboardingGate').classList.remove('hidden');
+    } else {
+      tripData.shareCode = myProfile.tripCode || 'YATRA-PURI-27';
+      if (!tripData.members.includes(myProfile.name)) tripData.members.push(myProfile.name);
+    }
+    renderAll();
+  };
 </script>
 </body>
 </html>
