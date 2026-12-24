@@ -1,9 +1,7 @@
-name: Build YatraAI Signed APKs
+name: Build YatraAI OTA Signed APKs
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
 
 jobs:
   build-apks:
@@ -34,10 +32,13 @@ jobs:
             -dname "CN=Prakash, OU=YatraAI, O=YatraAI, L=Rourkela, ST=Odisha, C=IN"
           mkdir -p output
 
-      - name: Build App 1 - YatraAI Owner APK
+      - name: Build App 1 - YatraAI Owner APK (OTA Enabled)
+        env:
+          OTA_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: |
           mkdir -p build-owner/www build-owner/assets
-          cp yatra_ai_owner.html build-owner/www/index.html
+          sed -e "s|__APP_ROLE__|owner|g" -e "s|__OTA_BASE__|${OTA_BASE}|g" ota_shell.html > build-owner/www/index.html
+          cp yatra_ai_owner.html build-owner/www/app.html
           cp icon.png build-owner/assets/icon-only.png
           cp icon.png build-owner/assets/icon-foreground.png
           cp icon.png build-owner/assets/icon-background.png
@@ -61,10 +62,13 @@ jobs:
             --out ../../output/YatraAI-Owner.apk \
             app-aligned.apk
 
-      - name: Build App 2 - YatraAI Group APK
+      - name: Build App 2 - YatraAI Group APK (OTA Enabled)
+        env:
+          OTA_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: |
           mkdir -p build-group/www build-group/assets
-          cp yatra_ai_group.html build-group/www/index.html
+          sed -e "s|__APP_ROLE__|group|g" -e "s|__OTA_BASE__|${OTA_BASE}|g" ota_shell.html > build-group/www/index.html
+          cp yatra_ai_group.html build-group/www/app.html
           cp icon.png build-group/assets/icon-only.png
           cp icon.png build-group/assets/icon-foreground.png
           cp icon.png build-group/assets/icon-background.png
@@ -91,7 +95,7 @@ jobs:
       - name: Upload Both Signed APKs
         uses: actions/upload-artifact@v4
         with:
-          name: YatraAI-Both-Signed-APKs
+          name: YatraAI-OTA-Signed-APKs
           path: |
             output/YatraAI-Owner.apk
             output/YatraAI-Group.apk
