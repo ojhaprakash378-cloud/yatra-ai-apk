@@ -1,14 +1,14 @@
 {
   "owner": {
-    "version": "2.0.0",
+    "version": "2.0.1",
     "file": "yatra_ai_owner.html",
-    "notes": "Initial v2.0 Luxury Release with Auto-Updater",
+    "notes": "Live Firebase Sync, Real Split Calculations & Clean UI",
     "force": false
   },
   "group": {
-    "version": "2.0.0",
+    "version": "2.0.1",
     "file": "yatra_ai_group.html",
-    "notes": "Initial v2.0 Group Release with Auto-Updater",
+    "notes": "Live Firebase Sync, Real Split Calculations & Clean UI",
     "force": false
   }
 }
